@@ -377,97 +377,80 @@ ORDER BY sales_2024 DESC;
 
 ## 5. Mini-Quiz Certiport ITS (Evaluare & Consolidare)
 
-#### Întrebarea 1:
-Ce va returna interogarea `SELECT COUNT(sales) FROM totalsales;` dacă tabelul conține 8 rânduri, iar pe unul dintre rânduri coloana `sales` are valoarea `NULL`?
-- [ ] A) 8
-- [x] B) 7
-- [ ] C) `NULL`
-- [ ] D) Eroare de execuție din cauza valorii absente.
-> **Explicație**: Funcția `COUNT(nume_coloana)` ignoră valorile `NULL` și numără doar înregistrările care conțin date reale (7 înregistrări). Numai `COUNT(*)` include toate rândurile (8).
+### Întrebarea 1
+Ce returnează `COUNT(sales)` pe 8 rânduri dacă un rând are `sales = NULL`?
+- A) `8`
+- B) `7` *(Corect)*
+- C) `NULL`
+- D) Eroare
+> **Explicație**: Funcția `COUNT(column_name)` ignoră valorile `NULL` și numără doar cele 7 rânduri cu valori reale. Doar `COUNT(*)` numără toate cele 8 rânduri.
 
 ---
 
-#### Întrebarea 2:
-Care este eroarea din următoarea interogare T-SQL?
-```sql
-SELECT region, year, SUM(sales)
-FROM totalsales
-GROUP BY region;
-```
-- [ ] A) Funcția `SUM(sales)` nu poate fi aplicată pe o coloană de tip `INT`.
-- [ ] B) Clauza `GROUP BY` nu poate fi utilizată fără `WHERE`.
-- [x] C) Coloana `year` apare în `SELECT`, dar lipsește din clauza `GROUP BY`.
-- [ ] D) Sintaxa necesită obligatoriu clauza `HAVING`.
-> **Explicație**: Regula coloanelor neagregate specifică faptul că orice coloană listată în clauza `SELECT` care nu este procesată printr-o funcție de agregare trebuie să apară obligatoriu în clauza `GROUP BY`.
+### Întrebarea 2
+Ce lipsește din `SELECT region, year, SUM(sales) FROM totalsales GROUP BY region`?
+- A) `GROUP BY year` *(Corect)*
+- B) Clauza `WHERE`
+- C) Clauza `HAVING`
+- D) Clauza `ORDER BY`
+> **Explicație**: Orice coloană listată în `SELECT` care nu este într-o funcție de agregare (`year`) trebuie inclusă obligatoriu în `GROUP BY`.
 
 ---
 
-#### Întrebarea 3:
-Care este diferența dintre clauza `WHERE` și clauza `HAVING`?
-- [ ] A) `WHERE` se folosește doar pentru numere, iar `HAVING` doar pentru text.
-- [x] B) `WHERE` filtrează rândurile înainte de agregare, în timp ce `HAVING` filtrează grupurile după agregare.
-- [ ] C) `HAVING` nu permite operatori de comparare precum `>`, `<` sau `=`.
-- [ ] D) Nu există nicio diferență; cele două clauze sunt complet interschimbabile.
-> **Explicație**: `WHERE` elimină rândurile la nivel individual înainte de generarea grupurilor. `HAVING` evaluează condiția pe rezultatele agregate ale fiecărui grup deja format.
+### Întrebarea 3
+Ce filtrează clauza `HAVING` spre deosebire de clauza `WHERE`?
+- A) Rândurile inițiale
+- B) Doar textele
+- C) Grupurile agregate *(Corect)*
+- D) Numele coloanelor
+> **Explicație**: `WHERE` filtrează rândurile individuale înainte de agregare, în timp ce `HAVING` filtrează grupurile după calculul funcțiilor agregate.
 
 ---
 
-#### Întrebarea 4:
-Ce clauză este corectă pentru a afișa doar grupurile de agenți ale căror vânzări medii depășesc 250.000?
-- [ ] A) `WHERE AVG(sales) > 250000`
-- [x] B) `HAVING AVG(sales) > 250000`
-- [ ] C) `ORDER BY AVG(sales) > 250000`
-- [ ] D) `GROUP BY AVG(sales) > 250000`
-> **Explicație**: Funcțiile agregate nu pot fi evaluate în clauza `WHERE`. Filtrarea pe baza rezultatului funcției `AVG(sales)` se realizează exclusiv în clauza `HAVING`.
+### Întrebarea 4
+Ce clauză afișează doar grupurile cu `AVG(sales) > 250000`?
+- A) `WHERE`
+- B) `ORDER BY`
+- C) `GROUP BY`
+- D) `HAVING` *(Corect)*
+> **Explicație**: Funcțiile agregate (`AVG`, `SUM`, `COUNT`) nu pot fi folosite în `WHERE`, ci exclusiv în clauza `HAVING`.
 
 ---
 
-#### Întrebarea 5:
-Care este ordinea implicită de sortare a clauzei `ORDER BY` dacă nu se specifică niciun cuvânt cheie de direcție?
-- [ ] A) `DESC` (descrescătoare)
-- [x] B) `ASC` (crescătoare)
-- [ ] C) Aleatorie (în ordinea din fișierul de date)
-- [ ] D) Numerică strictă
-> **Explicație**: În standardul SQL și T-SQL, ordinea implicită a clauzei `ORDER BY` este `ASC` (crescătoare / de la mic la mare / alfabetic).
+### Întrebarea 5
+Care este ordinea implicită de sortare pentru clauza `ORDER BY`?
+- A) `ASC` (crescătoare) *(Corect)*
+- B) `DESC` (descrescătoare)
+- C) Aleatorie
+- D) După `NULL`
+> **Explicație**: În T-SQL, dacă nu se specifică direcția, `ORDER BY` sortează implicit crescător (`ASC`).
 
 ---
 
-#### Întrebarea 6:
-Fie interogarea:
-```sql
-SELECT region, sales, salesperson
-FROM totalsales
-ORDER BY region ASC, sales DESC;
-```
-Cum vor fi afișate rezultatele?
-- [ ] A) Sortate doar după `sales` descrescător, ignorând complet `region`.
-- [ ] B) Sortate mai întâi după `sales`, iar în caz de egalitate după `region`.
-- [x] C) Sortate mai întâi alfabetic după `region`, iar în cadrul aceleiași regiuni de la vânzarea cea mai mare la cea mai mică.
-- [ ] D) Interogarea generează o eroare de sintaxă deoarece nu permite două direcții diferite.
-> **Explicație**: În sortarea multi-coloană, motorul SQL ordonează mai întâi după primul criteriu (`region ASC`). Dacă există valori identice în regiune, ordonează acele rânduri specifice după al doilea criteriu (`sales DESC`).
+### Întrebarea 6
+În `ORDER BY region ASC, sales DESC`, ce coloană are prioritate la sortare?
+- A) `sales`
+- B) `region` *(Corect)*
+- C) Ambele egal
+- D) Eroare sintaxă
+> **Explicație**: Sortarea multi-coloană ordonează mai întâi după primul criteriu (`region ASC`), iar la egalitate ordonează după al doilea (`sales DESC`).
 
 ---
 
-#### Întrebarea 7:
-De ce următoarea interogare returnează o eroare în SQL Server?
-```sql
-SELECT salesperson, SUM(sales) AS total_amount
-FROM totalsales
-WHERE total_amount > 200000
-GROUP BY salesperson;
-```
-- [ ] A) Aliasul `total_amount` trebuie scris între paranteze pătrate.
-- [ ] B) Funcția `SUM` nu acceptă aliasuri.
-- [x] C) Aliasul `total_amount` nu poate fi utilizat în clauza `WHERE`, deoarece `WHERE` este evaluată înainte de `SELECT`.
-- [ ] D) Tabelul `totalsales` nu acceptă clauza `GROUP BY`.
-> **Explicație**: În ordinea logică de procesare a interogării, motorul SQL evaluează clauza `WHERE` înaintea clauzei `SELECT`. În momentul executării filtrării `WHERE`, aliasul `total_amount` nu a fost încă definit.
+### Întrebarea 7
+De ce `SELECT SUM(sales) AS total ... WHERE total > 200000` generează eroare?
+- A) `SUM` interzice alias
+- B) Lipsesc paranteze
+- C) `WHERE` rulează înainte *(Corect)*
+- D) Lipsește `ORDER BY`
+> **Explicație**: În ordinea logică de execuție SQL, `WHERE` este evaluată înainte de `SELECT`, deci aliasul `total` nu există încă (se folosește `HAVING`).
 
 ---
 
-#### Întrebarea 8:
-Care este sintaxa validă pentru atribuirea unui alias coloanei calculate a unei medii în T-SQL?
-- [ ] A) `SELECT AVG(sales) = AveragePrice FROM totalsales;`
-- [ ] B) `SELECT AVG(sales) TO AveragePrice FROM totalsales;`
-- [x] C) `SELECT AVG(sales) AS AveragePrice FROM totalsales;`
-- [ ] D) `SELECT AVG(sales) NAME AveragePrice FROM totalsales;`
-> **Explicație**: Cuvântul cheie standard pentru definirea unui alias de coloană în T-SQL este `AS` (deși scrierea fără `AS` prin simplă juxtapunere `SELECT AVG(sales) AveragePrice` este de asemenea acceptată).
+### Întrebarea 8
+Ce cuvânt cheie T-SQL atribuie un alias unei coloane calculate în `SELECT`?
+- A) `=`
+- B) `TO`
+- C) `NAME`
+- D) `AS` *(Corect)*
+> **Explicație**: Cuvântul cheie standard pentru definirea unui alias de coloană este `AS` (ex: `SELECT AVG(sales) AS AveragePrice FROM totalsales;`).

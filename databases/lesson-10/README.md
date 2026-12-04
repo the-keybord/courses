@@ -351,99 +351,99 @@ CREATE TABLE CargoItems (
 ## 5. Mini-Quiz Certiport ITS (10 Întrebări de Certificare)
 
 ### Întrebarea 1
-Câte forme normale există recunoscute în teoria generală a bazelor de date relaționale?
-- A) Peste 5 forme *(Corect)*
-- B) Exact o formă
+Câte forme normale sunt definite în teoria bazelor de date relaționale?
+- A) Exact o formă
+- B) Peste 5 forme *(Corect)*
 - C) Doar 2 forme
-- D) Niciuna definită
-> **Explicație**: Teoria definește peste 5 forme normale (1NF, 2NF, 3NF, BCNF, 4NF, 5NF, 6NF), însă în practica industrială 1NF și 3NF sunt cele fundamentale.
+- D) Doar 3 forme
+> **Explicație**: Teoria definește peste 5 forme normale (1NF, 2NF, 3NF, BCNF, 4NF, 5NF, 6NF), însă în practica industrială 1NF și 3NF sunt fundamentale.
 
 ---
 
 ### Întrebarea 2
-Ce regulă din 1NF este încălcată când stocăm '10, 8, 9, 5' într-o singură căsuță?
-- A) Regula valorilor atomice *(Corect)*
-- B) Regula cheii străine
-- C) Regula ordonării crescătoare
-- D) Regula literelor mari
+Ce regulă din 1NF este încălcată când stocăm `'10, 8, 9, 5'` într-o singură celulă?
+- A) Regula cheii străine
+- B) Regula ordonării stricte
+- C) Regula valorilor atomice *(Corect)*
+- D) Regula tipului numeric
 > **Explicație**: Regula 1 din 1NF impune ca fiecare celulă să conțină o singură valoare atomică scalară, fără liste separate prin virgulă.
 
 ---
 
 ### Întrebarea 3
-De ce adăugarea coloanelor seriale grade_1, grade_2, grade_3 încalcă 1NF?
-- A) Creează grupuri repetitive *(Corect)*
-- B) Ocupă puțin spațiu
-- C) Permite sortare rapidă
-- D) Previne valorile nule
-> **Explicație**: Regula 2 din 1NF interzice grupurile repetitive de coloane (*repeating groups*); notele trebuie stocate ca rânduri într-un tabel dedicat.
+De ce coloanele `grade_1, grade_2, grade_3` încalcă Forma Normală 1 (1NF)?
+- A) Ocupă prea puțin
+- B) Blochează funcția `SUM`
+- C) Elimină cheia primară
+- D) Creează grupuri repetitive *(Corect)*
+> **Explicație**: Regula 2 din 1NF interzice grupurile repetitive de coloane (*repeating groups*); notele trebuie stocate ca rânduri într-un tabel copil.
 
 ---
 
 ### Întrebarea 4
-Ce element este strict obligatoriu pentru ca un tabel să respecte Regula 3 a 1NF?
+Ce element este obligatoriu pentru ca un tabel să respecte Regula 3 din 1NF?
 - A) Cheie primară unică *(Corect)*
 - B) Două chei străine
 - C) Procedură stocată activă
 - D) Minim zece coloane
-> **Explicație**: Regula 3 cere ca fiecare rând să fie unic identificabil prin intermediul unei chei primare (`PRIMARY KEY`), fără rânduri duplicate.
+> **Explicație**: Regula 3 cere ca fiecare rând să fie unic identificabil printr-o cheie primară (`PRIMARY KEY`), fără rânduri duplicate.
 
 ---
 
 ### Întrebarea 5
-Ce încălcare apare dacă o coloană birth_date stochează '15.05.2007' și '12 mai 2006'?
-- A) Tipuri date inconsistente *(Corect)*
-- B) Tabelul se blochează
-- C) Cheia primară dispare
-- D) Se șterg înregistrările
-> **Explicație**: Regula 4 din 1NF impune un format și un tip de date consistent pe întreaga coloană.
+Ce încălcare apare dacă `birth_date` stochează `'15.05.2007'` și `'12 mai 2006'`?
+- A) Lipsă cheie străină
+- B) Tipuri date inconsistente *(Corect)*
+- C) Grup repetitiv coloane
+- D) Dependență tranzitivă directă
+> **Explicație**: Regula 4 din 1NF impune un tip de date și un format uniform pe întreaga coloană (ex: tipul `DATE` în format `YYYY-MM-DD`).
 
 ---
 
 ### Întrebarea 6
 Ce reprezintă o dependență tranzitivă care încalcă Forma Normală 3 (3NF)?
-- A) Dependență între non-chei *(Corect)*
-- B) Legătură prin cablu
-- C) Interogare fără clauză
-- D) Cădere de tensiune
-> **Explicație**: În 3NF, o coloană non-cheie nu are voie să depindă de o altă coloană non-cheie (cum este `class -> profile, diriginte`).
+- A) Lipsă cheie primară
+- B) Coloană cu `NULL`
+- C) Dependență între non-chei *(Corect)*
+- D) Interogare fără `WHERE`
+> **Explicație**: În 3NF, o coloană non-cheie nu are voie să depindă de o altă coloană non-cheie (ex: `class -> profile, diriginte`).
 
 ---
 
 ### Întrebarea 7
-Ce este o anomalie de actualizare (Update Anomaly)?
-- A) Modificare redundantă multiplă *(Corect)*
-- B) Ștergerea întregii baze
-- C) Schimbarea parolei server
-- D) Oprirea conexiunii rețea
-> **Explicație**: Modificarea unui diriginte pe 35 de rânduri poate crea date contradictorii dacă un singur rând este omis.
+Ce descrie o anomalie de actualizare (`Update Anomaly`) într-un tabel nenormalizat?
+- A) Ștergere tabel complet
+- B) Blocare cheie străină
+- C) Eroare tip `DATE`
+- D) Modificare redundantă multiplă *(Corect)*
+> **Explicație**: Modificarea aceleiași informații pe zeci de rânduri duplicate creează date contradictorii dacă un singur rând este omis.
 
 ---
 
 ### Întrebarea 8
-Ce problemă descrie o anomalie de inserare (Insert Anomaly)?
+Ce problemă descrie o anomalie de inserare (`Insert Anomaly`)?
 - A) Imposibilitate adăugare entitate *(Corect)*
-- B) Viteza crește dublu
-- C) Se generează erori
-- D) Baza devine read-only
-> **Explicație**: Nu putem introduce o clasă nouă dacă nu avem încă niciun elev înscris în ea.
+- B) Duplicare cheie primară
+- C) Pierdere index tabel
+- D) Blocare permisiuni `GRANT`
+> **Explicație**: Într-un tabel nenormalizat nu putem introduce o clasă nouă dacă nu există încă niciun elev înscris în ea.
 
 ---
 
 ### Întrebarea 9
-Cum se rezolvă încălcarea 3NF generată de coloanele clasei și dirigintelui?
-- A) Tabel separat Classes *(Corect)*
-- B) Ștergerea tuturor claselor
+Cum se rezolvă încălcarea 3NF produsă de coloanele clasei și dirigintelui?
+- A) Ștergerea tuturor claselor
+- B) Tabel separat `Classes` *(Corect)*
 - C) Adăugare coloane text
-- D) Unirea prin virgulă
-> **Explicație**: Datele clasei se mută într-un tabel părinte `Classes`, iar în `Students` se păstrează doar cheia `class_id`.
+- D) Unire prin virgulă
+> **Explicație**: Datele clasei se mută într-un tabel părinte `Classes`, iar în `Students` se păstrează doar cheia străină `class_id`.
 
 ---
 
 ### Întrebarea 10
-De ce este obligatoriu să aducem un tabel în 1NF înainte de a rezolva 3NF?
-- A) 3NF cere 1NF *(Corect)*
-- B) Se blochează serverul
-- C) Dispare cheia primară
-- D) Nu permite T-SQL
-> **Explicație**: Formele normale sunt ierarhice: nu poți atinge 3NF dacă tabelul conține încă liste ne-atomice sau grupuri repetitive din 1NF.
+De ce trebuie adus un tabel în 1NF înainte de a rezolva 3NF?
+- A) SQL interzice `JOIN`
+- B) Dispare cheia primară
+- C) 3NF cere 1NF *(Corect)*
+- D) Blochează tipul `INT`
+> **Explicație**: Formele normale sunt ierarhice: un tabel nu poate respecta 3NF dacă încă încalcă regulile de bază ale 1NF.

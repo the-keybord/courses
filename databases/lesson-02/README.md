@@ -301,10 +301,9 @@ Profesorul explică la tablă diferența critică dintre cele două comenzi:
 | :--- | :--- | :--- |
 | **Categorie SQL** | **DML** (Data Manipulation Language) | **DDL** (Data Definition Language) |
 | **Filtrare cu `WHERE`** | **Permisă** (`DELETE FROM table WHERE id = 1`) | **Strict interzisă** (șterge întotdeauna tot) |
-| **Mod de Execuție** | Șterge rând cu rând, înregistrând fiecare operațiune în Transaction Log | Dezalocă paginile întregi de date direct din memorie |
+| **Mod de Execuție** | Șterge rând cu rând | Golește instantaneu tot tabelul |
 | **Viteză & Resurse** | Mai lent pe volume mari de date | **Ultra-rapid**, consum minim de resurse |
 | **Resetare Coloană Identity** | **NU** resetează contorul autoincrement | **Resetează** automat contorul `IDENTITY` la valoarea inițială (1) |
-| **Declanșare Triggere** | Declanșează declanșatoarele `ON DELETE` | **NU** declanșează triggerele `AFTER DELETE` |
 
 Exemple de cod:
 ```sql
@@ -315,7 +314,7 @@ WHERE id = 1;
 -- Stergerea tuturor inregistrarilor rand cu rand (DML)
 DELETE FROM Customers;
 
--- Golirea instanta a tabelului prin dezalocarea paginilor de memorie (DDL)
+-- Golirea instanta a intregului tabel (DDL)
 TRUNCATE TABLE Customers;
 ```
 
@@ -336,84 +335,84 @@ Fiecare elev deschide o sesiune curată în OneCompiler și rezolvă următoarea
 
 ## 5. Mini-Quiz Certiport ITS Databases (Verificare Teoretică)
 
-Profesorul proiectează întrebările de verificare, iar elevii răspund individual:
+Profesorul proiectează întrebările de verificare (sau rulează testul Kahoot din `quiz.xlsx`), iar elevii răspund individual:
 
 ---
 
 ### Întrebarea 1
-Din ce categorie a limbajului SQL face parte comanda `ALTER TABLE`?
-- A) DML (Data Manipulation Language)
-- B) DDL (Data Definition Language) *(Corect)*
-- C) DCL (Data Control Language)
-- D) DQL (Data Query Language)
-> **Explicație**: `ALTER TABLE` modifică structura (schema) bazei de date, aparținând prin definiție categoriei DDL.
+Din ce sublimbaj SQL face parte instrucțiunea `ALTER TABLE`?
+- A) DML
+- B) DDL *(Corect)*
+- C) DCL
+- D) DQL
+> **Explicație**: `ALTER TABLE` modifică structura (schema) bazei de date, aparținând categoriei DDL (Data Definition Language).
 
 ---
 
 ### Întrebarea 2
-Care dintre următoarele comenzi este clasificată drept DML?
+Care dintre următoarele instrucțiuni T-SQL face parte din DML?
 - A) `CREATE TABLE`
 - B) `DROP TABLE`
 - C) `UPDATE` *(Corect)*
 - D) `TRUNCATE TABLE`
-> **Explicație**: `UPDATE` modifică valorile din rândurile existente, fiind o instrucțiune clasică de manipulare a datelor (DML).
+> **Explicație**: `UPDATE` modifică valorile din rândurile existente, fiind o instrucțiune de manipulare a datelor (DML).
 
 ---
 
 ### Întrebarea 3
-Ce instrucțiune T-SQL adaugă o coloană nouă numită `email` într-un tabel existent `Users`?
-- A) `UPDATE TABLE Users ADD COLUMN email VARCHAR(100);`
-- B) `ALTER TABLE Users ADD email VARCHAR(100);` *(Corect)*
-- C) `INSERT INTO Users (email) VALUES (VARCHAR(100));`
-- D) `CREATE COLUMN email VARCHAR(100) IN Users;`
-> **Explicație**: Sintaxa corectă T-SQL pentru adăugarea unei coloane este `ALTER TABLE [NumeTabel] ADD [NumeColoana] [TipDate]`.
+Ce comandă T-SQL adaugă o coloană nouă `email` într-un tabel existent `Users`?
+- A) `ALTER TABLE ADD` *(Corect)*
+- B) `UPDATE TABLE ADD`
+- C) `INSERT INTO ADD`
+- D) `CREATE COLUMN IN`
+> **Explicație**: Sintaxa corectă T-SQL pentru adăugarea unei coloane este `ALTER TABLE TableName ADD ColumnName DataType;`.
 
 ---
 
 ### Întrebarea 4
-Care este efectul executării comenzii `DELETE FROM Employees;` fără clauza `WHERE`?
-- A) Va returna o eroare de sintaxă
-- B) Va șterge primul rând din tabel
-- C) Va șterge toate rândurile din tabel, menținând structura *(Corect)*
-- D) Va șterge definitiv tabelul din baza de date
-> **Explicație**: `DELETE` fără `WHERE` golește conținutul tabelului rând cu rând, dar structura tabelului rămâne intactă în schemă.
+Ce efect are comanda `DELETE FROM Employees;` fără clauza `WHERE`?
+- A) Eroare de sintaxă
+- B) Șterge primul rând
+- C) Șterge tabelul complet
+- D) Golește toate rândurile *(Corect)*
+> **Explicație**: `DELETE` fără `WHERE` șterge toate rândurile din tabel, păstrând însă structura tabelului intactă în schemă.
 
 ---
 
 ### Întrebarea 5
-Prin ce se deosebește `TRUNCATE TABLE` de `DELETE FROM`?
-- A) `TRUNCATE` permite filtrarea cu clauza `WHERE`
-- B) `TRUNCATE` este o comandă DDL mai rapidă care dezalocă paginile de date și resetează contoarele de identitate *(Corect)*
-- C) `TRUNCATE` este o comandă DCL de securitate
-- D) `TRUNCATE` șterge doar coloanele de tip text
-> **Explicație**: `TRUNCATE TABLE` este o operațiune DDL de mare viteză care eliberează direct paginile de date din memorie, fără a parcurge rândurile individual.
+Ce caracteristică diferențiază `TRUNCATE TABLE` de `DELETE FROM`?
+- A) Permite clauza `WHERE`
+- B) Comandă DDL rapidă *(Corect)*
+- C) Comandă de securitate
+- D) Șterge doar textul
+> **Explicație**: `TRUNCATE TABLE` este o comandă DDL rapidă care golește complet tabelul, nu acceptă `WHERE` și resetează contoarele `IDENTITY`.
 
 ---
 
 ### Întrebarea 6
-Ce metodă T-SQL creează automat un tabel nou pe baza rezultatului unei interogări?
-- A) `INSERT INTO ... VALUES`
-- B) `INSERT INTO ... SELECT`
-- C) `SELECT ... INTO ... FROM` *(Corect)*
-- D) `CREATE TABLE ... LIKE`
-> **Explicație**: Clauza `SELECT [Coloane] INTO [TabelNou] FROM [TabelSursa]` creează automat tabelul destinație cu tipurile de date corespunzătoare și copiază înregistrările.
+Ce construcție T-SQL creează automat un tabel nou din rezultatul unui `SELECT`?
+- A) `INSERT INTO VALUES`
+- B) `INSERT INTO SELECT`
+- C) `CREATE TABLE LIKE`
+- D) `SELECT INTO FROM` *(Corect)*
+> **Explicație**: Clauza `SELECT Columns INTO NewTable FROM SourceTable` creează automat tabelul destinație și copiază datele selectate.
 
 ---
 
 ### Întrebarea 7
-Ce operator folosim pentru a selecta clienții care au prenumele 'Minnie', 'Mickey' sau 'Hope' într-o singură clauză compactă?
-- A) `BETWEEN`
-- B) `IN` *(Corect)*
+Ce operator filtrează clienții cu prenumele `'Minnie'`, `'Mickey'` sau `'Hope'` compact?
+- A) `IN` *(Corect)*
+- B) `BETWEEN`
 - C) `LIKE`
 - D) `EXISTS`
-> **Explicație**: Operatorul `IN ('val1', 'val2', ...)` testează dacă o valoare se regăsește într-o listă finită specificată.
+> **Explicație**: Operatorul `IN ('val1', 'val2', ...)` verifică rapid dacă o valoare se regăsește într-o listă finită de opțiuni.
 
 ---
 
 ### Întrebarea 8
-Cum verificăm corect dacă o coloană `extension` nu conține nicio valoare (este vidă/necunoscută)?
-- A) `WHERE extension = NULL`
-- B) `WHERE extension == ""`
-- C) `WHERE extension IS NULL` *(Corect)*
-- D) `WHERE extension = 0`
-> **Explicație**: În standardul SQL, starea necunoscută `NULL` se testează exclusiv prin operatorul logic `IS NULL` (sau `IS NOT NULL`).
+Ce operator verifică corect dacă o coloană `extension` nu are nicio valoare?
+- A) `= NULL`
+- B) `== ''`
+- C) `IS NULL` *(Corect)*
+- D) `= 0`
+> **Explicație**: În standardul SQL, absența unei valori (`NULL`) se verifică exclusiv prin operatorul `IS NULL` (sau `IS NOT NULL`).

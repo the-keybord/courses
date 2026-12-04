@@ -13,7 +13,7 @@
 - **Predicatul `BETWEEN`**: `WHERE valoare BETWEEN 100 AND 500` include și capetele `100` și `500` (**limite incluzive**).
 - **Tratarea valorilor `NULL`**:
   - `NULL` reprezintă absența informației (valoare necunoscută), nu zero (`0`) sau text vid (`''`).
-  - **Nu putem compara cu `=`**: `coloana = NULL` produce `UNKNOWN` și nu returnează nimic!
+  - **Nu putem compara cu `=`**: `coloana = NULL` nu returnează nimic (folosim exclusiv `IS NULL`)!
   - Folosim exclusiv: **`IS NULL`** (câmp gol) și **`IS NOT NULL`** (câmp completat).
 - **Căutarea după șabloane (`LIKE`)**:
   - **`%`** = zero, unul sau oricâte caractere (`'P%'` = începe cu P; `'%a%'` = conține a).

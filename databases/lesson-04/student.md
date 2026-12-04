@@ -14,7 +14,7 @@
 - **`CHECK`**: Validează că valorile respectă o condiție logică booleană (ex: `age >= 18`, format email cu `LIKE`).
 - **`DEFAULT`**: Completează automat o valoare predefinită dacă valoarea este omisă la `INSERT` (ex: `DEFAULT GETDATE()`).
 - **`NULL` (explicit)**: Declară coloana ca fiind opțională.
-- **`IDENTITY(seed, increment)`**: Numerotare automată secvențială în T-SQL (specific Microsoft SQL Server; echivalentul `AUTO_INCREMENT` din MySQL).
+- **`IDENTITY(seed, increment)`**: Numerotare automată secvențială în T-SQL (specific Microsoft SQL Server).
 
 ---
 
@@ -41,7 +41,7 @@
 | **Sintaxă Cheie Străină** | `brand_id INT FOREIGN KEY REFERENCES Brand(brand_id)` | `CONSTRAINT FK_Car_Brand FOREIGN KEY (brand_id) REFERENCES Brand(brand_id)` |
 | **Avantaj Tehnic** | Rapid de scris | Oferă nume explicit erorii (`PK_Car`, `FK_Car_Brand`) |
 
-> **Diferență Certiport ITS**: T-SQL folosește exclusiv **`IDENTITY(1, 1)`**, în timp ce MySQL folosește `AUTO_INCREMENT`.
+> **Notă Certiport ITS**: În T-SQL, numerotarea automată se scrie întotdeauna cu **`IDENTITY(1, 1)`**.
 
 ---
 

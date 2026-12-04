@@ -37,8 +37,8 @@
 | **Login vs User** | Cont la nivel de Server vs Cont la nivel de Bază de Date | `CREATE LOGIN ... WITH PASSWORD` / `CREATE USER ... FOR LOGIN` |
 | **Database Role** | Grup de securitate pentru gestionarea colectivă a drepturilor | `CREATE ROLE r;` / `ALTER ROLE r ADD MEMBER u;` |
 | **GRANT / REVOKE / DENY** | Acordă / Retrage / Interzice explicit o permisiune | `GRANT SELECT ON tbl TO u;` / `DENY DELETE ON tbl TO u;` |
-| **Dynamic Data Masking** | Mascarea datelor pe ecran pentru utilizatori neprivilegiați | `MASKED WITH (FUNCTION = 'partial(0, "XXXX-", 4)')` |
-| **Encryption / Hashing** | Criptare reversibilă cu cheie vs Amprentă ireversibilă | `ENCRYPTBYPASSPHRASE(...)` / `HASHBYTES('SHA2_256', ...)` |
+| **Dynamic Data Masking** | Mascarea datelor pe ecran pentru utilizatori neprivilegiați | Afișare parțială (ex: `XXXX-5821`, `aXXX@XXXX.com`) |
+| **Encryption / Hashing** | Criptare reversibilă cu cheie vs Amprentă ireversibilă | `Plaintext -> Ciphertext` (reversibil) vs `Hash` (ireversibil) |
 
 ---
 
@@ -76,25 +76,6 @@ ALTER ROLE AnalystsRole ADD MEMBER ana_user;
 GRANT SELECT ON CompanySalaries TO AnalystsRole;
 DENY UPDATE, DELETE ON CompanySalaries TO ana_user;
 REVOKE DELETE ON CompanySalaries FROM ana_user;
-
--- 3. Data Masking, Encryption si Hashing (Executabil in OneCompiler)
-CREATE TABLE UsersVault (
-    user_id INT PRIMARY KEY,
-    email VARCHAR(100) MASKED WITH (FUNCTION = 'email()') NOT NULL,
-    secret_ssn VARBINARY(256) NOT NULL,
-    password_hash VARBINARY(64) NOT NULL
-);
-
-INSERT INTO UsersVault VALUES (
-    1,
-    'ana.popescu@company.ro',
-    ENCRYPTBYPASSPHRASE('Key2026', 'IDNP:2005004001234'),
-    HASHBYTES('SHA2_256', 'MySecretPass!')
-);
-
--- Decriptarea valorii protejate cu ENCRYPTBYPASSPHRASE
-SELECT email, CONVERT(VARCHAR(50), DECRYPTBYPASSPHRASE('Key2026', secret_ssn)) AS DecryptedSSN
-FROM UsersVault;
 ```
 
 ---

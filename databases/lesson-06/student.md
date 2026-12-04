@@ -9,7 +9,7 @@
 - **Sincronizare în Timp Real**: Orice modificare (`INSERT`, `UPDATE`, `DELETE`) în tabelul fizic sursă este reflectată instantaneu în View la următoarea interogare.
 - **Simplificarea Interogărilor Complexe (Exemplul `full_school_schedule`)**: În loc să scriem 3–4 clauze `INNER JOIN` de fiecare dată când dorim orarul școlar, salvăm interogarea într-un View și o interogăm simplu: `SELECT * FROM full_school_schedule`.
 - **Coloane Calculate & Dependențe Tranzitive (Exemplul `Sales`)**: Nu adăugăm coloane derivate (`total_amount`) în tabele fizice, deoarece încalcă forma normală 3 (3NF) și creează risc de date contradictorii. Folosim un View pentru a centraliza formula oficială de calcul.
-- **Proceduri Stocate (`Stored Procedures`)**: Blocuri de cod SQL salvate pe server, executate cu `EXEC`, capabile să primească parametri și să realizeze modificări de date atomice (ex: transferul de fonduri între conturi).
+- **Proceduri Stocate (`Stored Procedures`)**: Blocuri de cod SQL salvate pe server, executate cu `EXEC`, capabile să primească parametri și să execute modificări de date în lanț (ex: transferul de fonduri între conturi).
 - **Funcții Definite de Utilizator (`User-Defined Functions`)**: Rutine de calcul care returnează întotdeauna o valoare (scalară sau tabel) și pot fi apelate direct în clauzele `SELECT`, `WHERE` sau `ORDER BY`.
 
 ---
@@ -97,5 +97,5 @@ FROM Sales;
 ### ⚠️ 5. Reguli de Aur & De Reținut
 - **Prefixul `@` Obligatoriu**: În T-SQL, toate variabilele și parametrii încep obligatoriu cu caracterul `@` (ex: `@sender_id`, `@amount`).
 - **Numele de Schemă la Funcții (`dbo.`)**: Când apelați o funcție definită de utilizator în T-SQL, **trebuie să includeți schema `dbo.`** (ex: `dbo.fn_CalculatePriceWithVAT(...)`), altfel SQL Server nu va găsi funcția!
-- **Nu rulați `UPDATE` în Funcții**: Funcțiile au un rol pur determinist/de calcul; orice încercare de a modifica date dintr-un tabel în interiorul unei funcții va genera eroare de compilare.
+- **Nu rulați `UPDATE` în Funcții**: Funcțiile au exclusiv rol de calcul și returnare de valori; orice încercare de a modifica date dintr-un tabel în interiorul unei funcții va genera eroare.
 - **View-ul NU este o copie**: Dacă ștergeți un rând din tabelul fizic, el dispare automat și din View.

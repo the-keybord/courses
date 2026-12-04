@@ -22,7 +22,7 @@
 2. Ce este o constrângere (`Constraint`) și de ce este mai eficient să validăm datele la nivel de bază de date decât exclusiv în aplicație?
 3. Care este diferența de sintaxă între declararea unei constrângeri direct pe coloană (*column-level*) și declararea ei la sfârșitul tabelului cu `CONSTRAINT` (*table-level*)?
 4. Ce mesaje de eroare specifice returnează SQL Server atunci când încălcăm o constrângere `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE` sau `CHECK`?
-5. De ce clauza `IDENTITY` este specifică T-SQL / SQL Server și cum corespunde ea noțiunii de `AUTO_INCREMENT` din alte sisteme RDBMS?
+5. Cum funcționează clauza `IDENTITY(seed, increment)` în T-SQL pentru generarea automată a cheilor primare?
 
 ### 🔗 Resurse & Linkuri Utile
 - **Mediu de Execuție T-SQL**: https://onecompiler.com/sqlserver
@@ -59,7 +59,7 @@
 | **00:45 – 01:05** | **3. Schema Bazei de Date Auto & Paradoxul Datelor Greșite** | Crearea tabelelor `Owner`, `Brand` și `Car` fără constrângeri. Popularea cu date mixte (corecte vs absurde) pentru a demonstra vulnerabilitatea tabelelor neprotejate. |
 | **01:05 – 01:30** | **4. Constrângeri Cheie: PRIMARY KEY & FOREIGN KEY** | Aplicarea `PRIMARY KEY` (inline, table-level și cu clauza `CONSTRAINT`), captarea erorilor de duplicat și `NULL`. Aplicarea `FOREIGN KEY`, explicarea integrității referențiale și captarea erorii de conflict referențial. |
 | **01:30 – 01:45** | **5. Constrângeri de Valoare: NOT NULL, UNIQUE, CHECK, DEFAULT & NULL** | Aplicarea constrângerilor: `NOT NULL` (câmp obligatoriu), `UNIQUE` (unicitate pe coloană), `CHECK` (vârstă, dată de naștere, șablon email), `DEFAULT` (`GETDATE()`, status) și `NULL` explicit. |
-| **01:45 – 01:55** | **6. Automatizarea Cheilor cu IDENTITY & Schema Finală** | Introducerea proprietății `IDENTITY(1,1)` pentru incrementare automată în T-SQL (comparație cu `AUTO_INCREMENT`). Reconstruirea completă a bazei de date și inserarea setului corect de date în OneCompiler. |
+| **01:45 – 01:55** | **6. Automatizarea Cheilor cu IDENTITY & Schema Finală** | Introducerea proprietății `IDENTITY(1,1)` pentru incrementare automată în T-SQL. Reconstruirea completă a bazei de date și inserarea setului corect de date în OneCompiler. |
 | **01:55 – 02:00** | **7. Mini-Quiz Certiport ITS & Concluzii** | Evaluare de 8 întrebări tip Certiport centrată pe sintaxa constrângerilor, identificarea tiparelor de cod și depanarea erorilor clasice. |
 
 ---
@@ -473,7 +473,7 @@ Profesorul explică elevilor:
   ```
   - Primul parametru (`1`) reprezintă valoarea de pornire (*Seed*).
   - Al doilea parametru (`1`) reprezintă pasul de incrementare (*Increment*).
-- **Notă Importantă Certiport**: În T-SQL (Microsoft SQL Server), cuvântul cheie este **`IDENTITY`**. Sintaxa `AUTO_INCREMENT` este folosită în MySQL, iar examenul Certiport ITS testează frecvent recunoașterea sintaxei oficiale T-SQL `IDENTITY(seed, increment)`.
+- **Notă Importantă Certiport**: În T-SQL (Microsoft SQL Server), cuvântul cheie oficial pentru numerotare automată este **`IDENTITY(seed, increment)`**.
 
 ---
 
@@ -552,88 +552,80 @@ SELECT * FROM Car;
 
 ## 5. Mini-Quiz Certiport ITS (Evaluare & Consolidare)
 
-#### Întrebarea 1:
-Care este diferența fundamentală dintre o constrângere `PRIMARY KEY` și o constrângere `UNIQUE`?
-- [ ] A) `PRIMARY KEY` poate fi definită doar pe coloane de tip text, iar `UNIQUE` doar pe numere.
-- [x] B) Un tabel poate avea o singură `PRIMARY KEY` (care nu acceptă `NULL`), dar poate avea multiple constrângeri `UNIQUE`.
-- [ ] C) `UNIQUE` nu verifică valorile duplicate, ci doar valorile nule.
-- [ ] D) Nu există nicio diferență; sunt denumiri sinonime în T-SQL.
-> **Explicație**: Un tabel admite o singură cheie primară (`PRIMARY KEY`), care respinge strict valorile `NULL`. În schimb, pot exista mai multe constrângeri `UNIQUE` pe același tabel pentru alte coloane unice (cum ar fi `email` sau `name`).
+### Întrebarea 1
+Câte constrângeri `PRIMARY KEY` poate avea un tabel în SQL Server?
+- A) Exact una *(Corect)*
+- B) Cel mult două
+- C) Număr nelimitat
+- D) Niciuna permisă
+> **Explicație**: Un tabel poate avea o singură cheie primară (`PRIMARY KEY`), care respinge valorile `NULL`, dar poate avea multiple constrângeri `UNIQUE`.
 
 ---
 
-#### Întrebarea 2:
-Ce mesaj de eroare va genera SQL Server dacă încercați să inserați o înregistrare în tabelul `Car` cu o valoare `brand_id = 500`, în condițiile în care tabelul `Brand` conține doar id-urile 1, 2 și 3?
-- [ ] A) Violation of PRIMARY KEY constraint.
-- [x] B) The INSERT statement conflicted with the FOREIGN KEY constraint.
-- [ ] C) Cannot insert duplicate key in object.
-- [ ] D) The INSERT statement conflicted with the CHECK constraint.
-> **Explicație**: Integritatea referențială este protejată de constrângerea `FOREIGN KEY`. Inserarea unei chei copil care nu are corespondent în tabelul părinte declanșează un conflict de cheie străină (*FOREIGN KEY constraint conflict*).
+### Întrebarea 2
+Ce constrângere blochează inserarea unui `brand_id = 500` inexistent în tabelul `Brand`?
+- A) `PRIMARY KEY`
+- B) `FOREIGN KEY` *(Corect)*
+- C) `UNIQUE`
+- D) `CHECK`
+> **Explicație**: Integritatea referențială este protejată de constrângerea `FOREIGN KEY`, care respinge orice valoare copil fără corespondent în tabelul părinte.
 
 ---
 
-#### Întrebarea 3:
-Fie instrucțiunea:
-```sql
-CREATE TABLE Users (
-    user_id INT,
-    username VARCHAR(30),
-    CONSTRAINT PK_Users PRIMARY KEY (user_id)
-);
-```
-Ce reprezintă identificatorul `PK_Users` în această declarație?
-- [ ] A) Numele bazei de date în care se salvează tabelul.
-- [ ] B) Numele fișierului de log pe disc.
-- [x] C) Numele explicit atribuit constrângerii de cheie primară.
-- [ ] D) O funcție automată de generare a cheilor.
-> **Explicație**: Clauza `CONSTRAINT NumeConstrangere` permite atribuirea unui nume personalizat regulii. În cazul unei erori, SQL Server va afișa `PK_Users` în mesaj, permițând identificarea instantanee a problemei.
+### Întrebarea 3
+În `CONSTRAINT PK_Users PRIMARY KEY (user_id)`, ce reprezintă `PK_Users`?
+- A) Numele tabelului
+- B) Numele coloanei
+- C) Numele constrângerii *(Corect)*
+- D) Numele bazei
+> **Explicație**: Clauza `CONSTRAINT ConstraintName` atribuie un nume explicit regulii, afișat în mesajele de eroare SQL Server pentru depanare rapidă.
 
 ---
 
-#### Întrebarea 4:
-Care dintre următoarele clauze T-SQL generează automat o secvență numerică începând de la 100 și crescând cu câte 5 la fiecare rând nou inserat?
-- [ ] A) `AUTO_INCREMENT(100, 5)`
-- [x] B) `IDENTITY(100, 5)`
-- [ ] C) `SEQUENCE(100, 5)`
-- [ ] D) `DEFAULT(100 + 5)`
-> **Explicație**: În T-SQL (SQL Server), proprietatea de numerotare automată este `IDENTITY(seed, increment)`. Primul argument este valoarea inițială (100), iar al doilea este pasul de adăugare (5). `AUTO_INCREMENT` este specific MySQL.
+### Întrebarea 4
+Ce clauză T-SQL generează o secvență pornind de la `100` cu pasul `5`?
+- A) `AUTONUM(100, 5)`
+- B) `SEQUENCE(100, 5)`
+- C) `DEFAULT(100, 5)`
+- D) `IDENTITY(100, 5)` *(Corect)*
+> **Explicație**: În T-SQL (SQL Server), numerotarea automată se definește prin `IDENTITY(seed, increment)`, unde `100` este valoarea inițială și `5` este pasul.
 
 ---
 
-#### Întrebarea 5:
-Ce clauză trebuie adăugată unei coloane `registration_date` pentru ca aceasta să preia automat data și ora curentă dacă utilizatorul nu furnizează nicio valoare la `INSERT`?
-- [ ] A) `CHECK (registration_date = NOW())`
-- [x] B) `DEFAULT GETDATE()`
-- [ ] C) `IDENTITY(1, 1)`
-- [ ] D) `AUTO_DATE`
-> **Explicație**: Constrângerea `DEFAULT` specifică o valoare prestabilită. Funcția T-SQL care returnează data și ora curentă a sistemului este `GETDATE()`.
+### Întrebarea 5
+Ce clauză atribuie automat data și ora curentă unei coloane la `INSERT`?
+- A) `DEFAULT GETDATE()` *(Corect)*
+- B) `CHECK NOW()`
+- C) `IDENTITY(1, 1)`
+- D) `UNIQUE DATE()`
+> **Explicație**: Constrângerea `DEFAULT` stabilește o valoare implicită, iar funcția T-SQL `GETDATE()` returnează data și ora curentă a serverului.
 
 ---
 
-#### Întrebarea 6:
-Ce va returna încercarea de a insera valoarea `15` în coloana definită prin `age INT CHECK (age >= 18)`?
-- [ ] A) Valoarea va fi rotunjită automat la 18.
-- [ ] B) Valoarea va fi salvată cu un avertisment (warning).
-- [x] C) O eroare de execuție: comanda `INSERT` este respinsă din cauza conflictului cu constrângerea `CHECK`.
-- [ ] D) Coloana va fi completată cu valoarea `NULL`.
-> **Explicație**: Constrângerea `CHECK` evaluează condiția booleană. Deoarece `15 >= 18` este `FALSE`, SQL Server respinge complet tranzacția de inserare și emite o eroare de conflict `CHECK`.
+### Întrebarea 6
+Ce se întâmplă la inserarea valorii `15` în coloana `age INT CHECK (age >= 18)`?
+- A) Rotunjește la 18
+- B) Salvează cu avertisment
+- C) Eroare `CHECK` *(Corect)*
+- D) Salvează `NULL`
+> **Explicație**: Constrângerea `CHECK` evaluează condiția `15 >= 18` la `FALSE`, iar SQL Server respinge comanda `INSERT` cu o eroare de conflict `CHECK`.
 
 ---
 
-#### Întrebarea 7:
-Ce se întâmplă dacă o coloană este definită fără `NOT NULL` și fără nicio altă constrângere, de exemplu `phone VARCHAR(20)`?
-- [ ] A) Coloana respinge automat valorile `NULL`.
-- [x] B) Coloana acceptă implicit valori `NULL`.
-- [ ] C) SQL Server returnează eroare de sintaxă la crearea tabelului.
-- [ ] D) Coloana primește automat o cheie străină.
-> **Explicație**: În T-SQL, starea implicită a unei coloane nou create (dacă nu este cheie primară) este `NULL` (permite valori lipsă), cu excepția cazului în care specificăm explicit `NOT NULL`.
+### Întrebarea 7
+Cum se comportă o coloană definită `phone VARCHAR(20)` fără `NOT NULL`?
+- A) Respinge `NULL`
+- B) Acceptă `NULL` *(Corect)*
+- C) Eroare de sintaxă
+- D) Devine `UNIQUE`
+> **Explicație**: În T-SQL, orice coloană definită fără `NOT NULL` (și care nu face parte din `PRIMARY KEY`) acceptă implicit valori `NULL`.
 
 ---
 
-#### Întrebarea 8:
-Care este sintaxa corectă pentru a constrânge o coloană `email` să conțină caracterele specifice unei adrese valide (adică simbolul `@` urmat de un punct `.`)?
-- [ ] A) `email VARCHAR(100) UNIQUE ('%@%.%')`
-- [ ] B) `email VARCHAR(100) DEFAULT ('@.')`
-- [x] C) `email VARCHAR(100) CHECK (email LIKE '%@%.%')`
-- [ ] D) `email VARCHAR(100) FOREIGN KEY ('%@%.%')`
-> **Explicație**: Validarea conținutului text pe baza unui șablon se realizează combinând constrângerea `CHECK` cu operatorul de potrivire a modelelor `LIKE`.
+### Întrebarea 8
+Ce constrângere verifică dacă o coloană `email` respectă șablonul `LIKE '%@%.%'`?
+- A) `UNIQUE`
+- B) `DEFAULT`
+- C) `FOREIGN KEY`
+- D) `CHECK` *(Corect)*
+> **Explicație**: Validarea valorilor pe baza unui șablon sau a unei condiții logice se realizează prin `CHECK (email LIKE '%@%.%')`.

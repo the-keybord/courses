@@ -60,7 +60,7 @@ This file complements the global repository [`AGENTS.md`](../AGENTS.md) with rul
    - **Zero Practical Project Content**: Never include practical modeling steps, project instructions, or project checklists in presentations. The practical project workflow belongs strictly in `README.md`.
    - **Concise Scope (4–5 Slides)**: Keep theoretical delivery focused and punchy without overwhelming students.
    - **Interactive Reading**: Exactly 3–4 numbered sentences per slide for students to read out loud, plus teacher guidance notes.
-   - **Gemini AI Pro Master Prompt**: Every presentation starts with a prompt designed for Gemini AI Pro, explicitly instructing the AI **never to shorten or omit any content** and to organize slides exactly as provided.
+   - **Gemini AI Pro Master Prompt**: Every presentation starts with a prompt designed for Gemini AI Pro, explicitly instructing the AI **never to shorten or omit any content**, to organize slides exactly as provided, and to **strictly use a Light Theme** (clean white/light background, dark high-contrast text, light modern cards, and crisp accent colors — never dark-mode backgrounds).
 9. **Risks Files Policy (`risks.md`)**:
    - Risk analysis and pre-mortem documents are strictly for **human review and analysis**.
    - Agents must never automatically apply tweaks or modify lesson bundle documents based on `risks.md`; all adjustments are made at the sole discretion of the author.

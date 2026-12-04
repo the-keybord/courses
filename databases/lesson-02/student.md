@@ -15,7 +15,7 @@
   2. `INSERT INTO ... SELECT` (copiază într-un tabel care **există deja**).
   3. `SELECT ... INTO` (creează automat un tabel **nou** din rezultatul interogării).
 - **Modificarea datelor (`UPDATE`)**: Schimbă valori în rânduri existente. **Necesită obligatoriu `WHERE`** pentru a nu modifica tot tabelul!
-- **Ștergerea datelor**: `DELETE FROM` (rând cu rând, DML) vs `TRUNCATE TABLE` (dezalocare instantanee de pagini, DDL).
+- **Ștergerea datelor**: `DELETE FROM` (rând cu rând, DML) vs `TRUNCATE TABLE` (golire completă și rapidă, DDL).
 
 ---
 
@@ -39,7 +39,7 @@
 | :--- | :--- | :--- |
 | **Categorie SQL** | **DML** (manipulare date) | **DDL** (definire structură) |
 | **Permite clauza `WHERE`?** | **DA** (ștergere țintită) | **NU** (golește întotdeauna tot) |
-| **Viteză pe volum mare** | Mai lent (scrie fiecare rând în log) | **Ultra-rapid** (dezalocă paginile de disc) |
+| **Viteză pe volum mare** | Mai lent (rând cu rând) | **Ultra-rapid** (golește tot tabelul direct) |
 | **Resetare contor `IDENTITY`** | **NU** (continuă de la ultimul ID) | **DA** (resetează numărătoarea la 1) |
 
 ---

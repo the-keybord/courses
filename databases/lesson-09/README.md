@@ -188,7 +188,7 @@ INSERT INTO Employees (employee_id, employee_name, manager_id) VALUES
 -- SELF JOIN: Tabelul Employees este apelat de două ori cu aliasuri diferite
 SELECT 
     e.employee_name AS Employee,
-    ISNULL(m.employee_name, 'No Manager (Top Level)') AS Manager
+    m.employee_name AS Manager
 FROM Employees e
 LEFT JOIN Employees m ON e.manager_id = m.employee_id;
 ```
@@ -236,7 +236,8 @@ Elevii deschid [OneCompiler SQL Server](https://onecompiler.com/sqlserver) și r
 
 ## 5. Mini-Quiz Certiport ITS (8 Întrebări Oficiale de Examen)
 
-### Întrebarea 1: Care este rezultatul returnat de o clauză INNER JOIN între două tabele?
+### Întrebarea 1
+Care este rezultatul returnat de o clauză `INNER JOIN` între două tabele?
 - A) Toate rândurile stânga
 - B) Doar rândurile potrivite *(Corect)*
 - C) Toate rândurile dreapta
@@ -245,63 +246,70 @@ Elevii deschid [OneCompiler SQL Server](https://onecompiler.com/sqlserver) și r
 
 ---
 
-### Întrebarea 2: Ce valoare este afișată pentru coloanele tabelului din dreapta la un LEFT JOIN dacă nu există potrivire?
+### Întrebarea 2
+Ce valoare apare în coloanele tabelului din dreapta la `LEFT JOIN` fără potrivire?
 - A) Valoarea zero
 - B) Textul Empty
-- C) Valoarea NULL *(Corect)*
-- D) Eroare de compilare
+- C) Eroare compilare
+- D) Valoarea `NULL` *(Corect)*
 > **Explicație**: `LEFT JOIN` păstrează toate rândurile din stânga, completând cu `NULL` coloanele din dreapta unde nu există corespondență.
 
 ---
 
-### Întrebarea 3: Cum identificăm clienții care NU au nicio comandă folosind o interogare de tip JOIN?
-- A) WHERE total_amount = 0
-- B) WHERE order_id IS NULL *(Corect)*
-- C) WHERE order_id = 0
-- D) WHERE customer_id = NULL
-> **Explicație**: Clauza `LEFT JOIN Orders o ... WHERE o.order_id IS NULL` filtrează exact rândurile care nu au găsit nicio comandă asociată.
+### Întrebarea 3
+Ce condiție `WHERE` după un `LEFT JOIN` găsește clienții fără nicio comandă?
+- A) `order_id IS NULL` *(Corect)*
+- B) `total_amount = 0`
+- C) `order_id = 0`
+- D) `customer_id = NULL`
+> **Explicație**: Clauza `LEFT JOIN Orders o ... WHERE o.order_id IS NULL` filtrează exact rândurile din stânga fără corespondent în dreapta.
 
 ---
 
-### Întrebarea 4: Ce clauză este obligatorie la INNER JOIN și LEFT JOIN, dar complet interzisă la CROSS JOIN?
-- A) Clauza FROM
-- B) Clauza WHERE
-- C) Clauza ON *(Corect)*
-- D) Clauza GROUP BY
-> **Explicație**: Clauza `ON` specifică condiția de corelare a cheilor; `CROSS JOIN` produce direct produsul cartezian fără nicio condiție `ON`.
+### Întrebarea 4
+Ce clauză este obligatorie la `INNER JOIN`, dar interzisă la `CROSS JOIN`?
+- A) Clauza `FROM`
+- B) Clauza `WHERE`
+- C) Clauza `ON` *(Corect)*
+- D) Clauza `GROUP BY`
+> **Explicație**: Clauza `ON` specifică condiția de corelare a cheilor; `CROSS JOIN` produce produsul cartezian fără nicio condiție `ON`.
 
 ---
 
-### Întrebarea 5: Dacă tabelul A are 4 rânduri, iar tabelul B are 5 rânduri, câte rânduri returnează SELECT * FROM A CROSS JOIN B?
+### Întrebarea 5
+Dacă tabelul A are 4 rânduri și B are 5 rânduri, câte returnează `A CROSS JOIN B`?
 - A) 9 rânduri
 - B) 1 rând
-- C) 20 rânduri *(Corect)*
-- D) 0 rânduri
+- C) 0 rânduri
+- D) 20 rânduri *(Corect)*
 > **Explicație**: Produsul cartezian combină fiecare rând din A cu fiecare rând din B, rezultând 4 x 5 = 20 rânduri.
 
 ---
 
-### Întrebarea 6: Ce tehnică de interogare folosește două aliasuri diferite pe același tabel pentru a arăta relația angajat-manager?
-- A) FULL OUTER JOIN
-- B) CROSS JOIN
-- C) SELF JOIN *(Corect)*
-- D) MERGE JOIN
-> **Explicație**: Un `SELF JOIN` constă în alăturarea unui tabel cu el însuși, folosind aliasuri distincte (ex: `Employees e` și `Employees m`).
+### Întrebarea 6
+Ce tehnică folosește două aliasuri pe același tabel pentru relația angajat-manager?
+- A) `SELF JOIN` *(Corect)*
+- B) `FULL OUTER JOIN`
+- C) `CROSS JOIN`
+- D) `MERGE JOIN`
+> **Explicație**: Un `SELF JOIN` alătură un tabel cu el însuși folosind două aliasuri distincte (ex: `Employees e` și `Employees m`).
 
 ---
 
-### Întrebarea 7: Care este diferența principală dintre operatorii UNION și UNION ALL?
-- A) UNION cere WHERE
-- B) UNION elimină duplicatele *(Corect)*
-- C) UNION este mai rapid
-- D) UNION ignoră tipurile
-> **Explicație**: `UNION` execută o operație internă de eliminare a duplicatelor (similar cu `DISTINCT`), în timp ce `UNION ALL` păstrează toate rândurile.
+### Întrebarea 7
+Care este diferența principală dintre `UNION` și `UNION ALL`?
+- A) `UNION` cere `WHERE`
+- B) `UNION` elimină duplicatele *(Corect)*
+- C) `UNION` mai rapid
+- D) `UNION` ignoră tipurile
+> **Explicație**: `UNION` elimină rândurile duplicate (similar cu `DISTINCT`), în timp ce `UNION ALL` păstrează toate rândurile fără sortare.
 
 ---
 
-### Întrebarea 8: Unde se plasează clauza ORDER BY într-o interogare compusă cu operatorul UNION?
-- A) După fiecare SELECT
+### Întrebarea 8
+Unde se plasează clauza `ORDER BY` într-o interogare compusă cu `UNION`?
+- A) După fiecare `SELECT`
 - B) Doar la început
 - C) Exclusiv la final *(Corect)*
 - D) Nu este permisă
-> **Explicație**: În T-SQL, clauza `ORDER BY` poate apărea o singură dată într-o interogare cu `UNION`, fiind plasată strict după ultima instrucțiune `SELECT`.
+> **Explicație**: În T-SQL, clauza `ORDER BY` poate apărea o singură dată într-o interogare cu `UNION`, strict după ultimul `SELECT`.

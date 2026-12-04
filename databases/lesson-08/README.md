@@ -393,100 +393,100 @@ Profesorul încheie sesiunea cu mini-quizul de verificare rapidă a tiparelor di
 
 ## 5. Mini-Quiz Certiport ITS (10 Întrebări de Certificare)
 
-#### Întrebarea 1:
-Care dintre următoarele instrucțiuni creează automat un tabel nou numit `BackupStaff` și copiază datele în el?
-- [ ] A) INSERT INTO BackupStaff
-- [x] B) SELECT * INTO BackupStaff FROM Staff
-- [ ] C) UPDATE BackupStaff SET *
-- [ ] D) CREATE BackupStaff SELECT *
-> **Explicație**: Conform celor 3 reguli pentru `INSERT`, tiparul `SELECT ... INTO NewTable FROM SourceTable` creează automat un tabel nou și inserează rezultatul interogării în acesta.
+### Întrebarea 1
+Ce tipar T-SQL creează automat un tabel nou `BackupStaff` și copiază datele în el?
+- A) `INSERT INTO`
+- B) `SELECT INTO` *(Corect)*
+- C) `UPDATE SET`
+- D) `CREATE SELECT`
+> **Explicație**: Tiparul `SELECT * INTO BackupStaff FROM Staff` creează automat tabelul nou și inserează rezultatul interogării în acesta.
 
 ---
 
-#### Întrebarea 2:
-Care este ordinea corectă a cuvintelor cheie într-o instrucțiune `UPDATE` validă în T-SQL?
-- [ ] A) UPDATE FROM ... WHERE ... SET
-- [ ] B) SET ... UPDATE ... WHERE
-- [x] C) UPDATE ... SET ... WHERE
-- [ ] D) UPDATE ... WHERE ... VALUES
-> **Explicație**: Tiparul obligatoriu pentru actualizarea înregistrărilor în DML este `UPDATE <tabel> SET <coloana = valoare> WHERE <condiție>`.
+### Întrebarea 2
+Care este ordinea corectă a clauzelor într-o instrucțiune `UPDATE` în T-SQL?
+- A) `UPDATE, WHERE, SET`
+- B) `SET, UPDATE, WHERE`
+- C) `UPDATE, SET, WHERE` *(Corect)*
+- D) `UPDATE, WHERE, VALUES`
+> **Explicație**: Tiparul obligatoriu pentru actualizarea înregistrărilor în DML este `UPDATE TableName SET column = value WHERE condition`.
 
 ---
 
-#### Întrebarea 3:
-Conform regulii DDL `1 -> 2 -> 3`, ce cuvânt lipsește din comanda greșită `DROP Customer;`?
-- [ ] A) FROM
-- [x] B) TABLE
-- [ ] C) VALUES
-- [ ] D) WHERE
-> **Explicație**: Orice comandă DDL trebuie să conțină Poziția 1 (Verbul `DROP`), Poziția 2 (Tipul obiectului, ex: `TABLE` sau `VIEW`) și Poziția 3 (Denumirea `Customer`). Forma corectă este `DROP TABLE Customer;`.
+### Întrebarea 3
+Conform regulii DDL `1 -> 2 -> 3`, ce cuvânt lipsește din `DROP Customer;`?
+- A) `TABLE` *(Corect)*
+- B) `FROM`
+- C) `VALUES`
+- D) `WHERE`
+> **Explicație**: Orice comandă DDL trebuie să conțină Poziția 1 (Verbul `DROP`), Poziția 2 (Tipul obiectului, ex: `TABLE`) și Poziția 3 (Numele `Customer`).
 
 ---
 
-#### Întrebarea 4:
-Care este ordinea corectă a celor 5 clauze într-o interogare `SELECT` completă?
-- [ ] A) SELECT, WHERE, JOIN, GROUP BY, ORDER BY
-- [x] B) SELECT FROM, JOIN ON, WHERE, GROUP BY, ORDER BY
-- [ ] C) SELECT FROM, WHERE, ORDER BY, GROUP BY, JOIN
-- [ ] D) SELECT, GROUP BY, WHERE, HAVING, ORDER BY
+### Întrebarea 4
+În ordinea corectă a unei interogări `SELECT`, ce clauză urmează imediat după `WHERE`?
+- A) `FROM`
+- B) `JOIN`
+- C) `ORDER BY`
+- D) `GROUP BY` *(Corect)*
 > **Explicație**: Ordinea fixă în DQL este: `1) SELECT ... FROM` -> `2) JOIN ... ON` -> `3) WHERE` -> `4) GROUP BY ... HAVING` -> `5) ORDER BY`.
 
 ---
 
-#### Întrebarea 5:
+### Întrebarea 5
 Unde se plasează clauza `HAVING` într-o interogare `SELECT`?
-- [ ] A) Înainte de WHERE
-- [ ] B) Imediat după SELECT
-- [x] C) După GROUP BY, înainte de ORDER BY
-- [ ] D) După ORDER BY
-> **Explicație**: `HAVING` filtrează rezultatele agregate și aparține blocului 4 (`GROUP BY ... HAVING ...`), fiind plasată după `GROUP BY` și înainte de `ORDER BY`.
+- A) Înainte de `WHERE`
+- B) După `GROUP BY` *(Corect)*
+- C) Imediat după `SELECT`
+- D) După `ORDER BY`
+> **Explicație**: `HAVING` filtrează rezultatele agregate și se scrie imediat după `GROUP BY`, înainte de `ORDER BY`.
 
 ---
 
-#### Întrebarea 6:
-Pentru interogarea `SELECT c1, SUM(c2), AVG(c3), c4 FROM Sales GROUP BY ...`, ce trebuie să conțină clauza `GROUP BY`?
-- [ ] A) c2, c3
-- [ ] B) c1, c2, c3, c4
-- [x] C) c1, c4
-- [ ] D) Doar c1
-> **Explicație**: Conform regulii de aur (*"all and only non-aggregated columns must be in the GROUP BY"*), toate și numai coloanele neagregate (`c1` și `c4`) trebuie incluse în `GROUP BY`.
+### Întrebarea 6
+Pentru `SELECT c1, SUM(c2), AVG(c3), c4 FROM Sales GROUP BY ...`, ce coloane intră în `GROUP BY`?
+- A) `c2, c3`
+- B) Toate 4 coloanele
+- C) `c1, c4` *(Corect)*
+- D) Doar `c1`
+> **Explicație**: Toate și numai coloanele neagregate din `SELECT` (`c1` și `c4`) trebuie incluse în clauza `GROUP BY`.
 
 ---
 
-#### Întrebarea 7:
+### Întrebarea 7
 Care dintre următoarele NU este o funcție de agregare standard în SQL?
-- [ ] A) COUNT
-- [ ] B) AVG
-- [x] C) DISTINCT
-- [ ] D) MAX
-> **Explicație**: Cele 5 funcții de agregare principale sunt `COUNT`, `SUM`, `AVG`, `MIN` și `MAX`. `DISTINCT` este un modificator din clauza `SELECT` pentru eliminarea duplicatelor.
+- A) `COUNT`
+- B) `AVG`
+- C) `MAX`
+- D) `DISTINCT` *(Corect)*
+> **Explicație**: Cele 5 funcții de agregare principale sunt `COUNT`, `SUM`, `AVG`, `MIN` și `MAX`. `DISTINCT` este un modificator din `SELECT` pentru eliminarea duplicatelor.
 
 ---
 
-#### Întrebarea 8:
-Care este sintaxa corectă pentru retragerea permisiunii de ștergere a utilizatorului `user_adelina` pe tabelul `dbo.stock`?
-- [ ] A) REVOKE DELETE ON dbo.stock TO user_adelina
-- [x] B) REVOKE DELETE ON dbo.stock FROM user_adelina
-- [ ] C) DENY DELETE FROM dbo.stock TO user_adelina
-- [ ] D) GRANT DELETE ON dbo.stock FROM user_adelina
-> **Explicație**: În timp ce `GRANT` și `DENY` folosesc prepoziția `TO`, comanda `REVOKE` folosește prepoziția `FROM` (`REVOKE DELETE ON dbo.stock FROM user_adelina`).
+### Întrebarea 8
+Ce prepoziție completează corect `REVOKE DELETE ON dbo.stock ___ sales_user`?
+- A) `FROM` *(Corect)*
+- B) `TO`
+- C) `FOR`
+- D) `BY`
+> **Explicație**: Spre deosebire de `GRANT` și `DENY` (care folosesc `TO`), comanda `REVOKE` folosește prepoziția `FROM`: `REVOKE DELETE ON dbo.stock FROM sales_user`.
 
 ---
 
-#### Întrebarea 9:
-Care este sintaxa corectă pentru interzicerea explicită a citirii tabelului `dbo.orders` pentru `user_andrian`?
-- [ ] A) DENY SELECT FROM dbo.orders TO user_andrian
-- [x] B) DENY SELECT ON dbo.orders TO user_andrian
-- [ ] C) DENY SELECT ON dbo.orders FROM user_andrian
-- [ ] D) REVOKE SELECT ON dbo.orders TO user_andrian
-> **Explicație**: Șablonul DCL pentru interzicere explicită este `DENY <permisiune> ON <obiect> TO <utilizator>`.
+### Întrebarea 9
+Ce prepoziție completează corect `DENY SELECT ON dbo.orders ___ audit_user`?
+- A) `FROM`
+- B) `TO` *(Corect)*
+- C) `ON`
+- D) `INTO`
+> **Explicație**: Șablonul DCL pentru interzicere explicită este `DENY permission ON object TO user_name`.
 
 ---
 
-#### Întrebarea 10:
-Ce procentaj cumulat din examenul Certiport ITS Databases este acoperit de `Database Design`, `DDL` și `DQL (SELECT)`?
-- [ ] A) 50%
-- [x] B) 75%
-- [ ] C) 25%
-- [ ] D) 90%
-> **Explicație**: Conform structurii examenului Certiport, `Database Design` (25%) + `Database Object Management / DDL` (25%) + `Data Retrieval / DQL SELECT` (25%) reprezintă împreună 75% din examen (restul fiind `DML` 12% și `Troubleshooting` 13%).
+### Întrebarea 10
+Ce procentaj cumulat din examenul Certiport ITS acoperă `Database Design`, `DDL` și `DQL`?
+- A) `50%`
+- B) `25%`
+- C) `75%` *(Corect)*
+- D) `90%`
+> **Explicație**: `Database Design` (25%) + `DDL` (25%) + `DQL / SELECT` (25%) reprezintă 75% din examen (restul fiind `DML` 12% și `Troubleshooting` 13%).

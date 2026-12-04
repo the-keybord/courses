@@ -8,7 +8,7 @@
 - **Modul**: Obiecte Programabile & Reutilizarea Codului în T-SQL (DDL & Programabilitate)
 - **Vârsta Țintă**: 15 – 18 ani (Liceu / Pregătire Certificare Certiport ITS)
 - **Durată Totală**: 120 minute (2 ore)
-- **Format**: Sesiune tehnică ghidată de profesor, sincronă în OneCompiler: investigarea obiectelor virtuale și programabile din Microsoft SQL Server pentru eliminarea redundanței și securizarea accesului la date. Explorarea vederilor (**Views**) prin trei cazuri fundamentale (securitate și filtrare pe roluri în tabelul `Staff`, simplificarea `JOIN`-urilor complexe în orarul școlar, respectiv izolarea coloanelor calculate fără încălcarea dependențelor tranzitive pe tabelul `Sales`). Trecerea la logica procedurală prin **Stored Procedures** pe exemplul transferurilor bancare atomice în tabelul `Accounts`, urmată de dezvoltarea și testarea **Funcțiilor Definite de Utilizator** (`Scalar Functions`). Sesiunea se încheie cu mini-quizul de certificare Certiport ITS.
+- **Format**: Sesiune tehnică ghidată de profesor, sincronă în OneCompiler: investigarea obiectelor virtuale și programabile din Microsoft SQL Server pentru eliminarea redundanței și securizarea accesului la date. Explorarea vederilor (**Views**) prin trei cazuri fundamentale (securitate și filtrare pe roluri în tabelul `Staff`, simplificarea `JOIN`-urilor complexe în orarul școlar, respectiv izolarea coloanelor calculate fără încălcarea dependențelor tranzitive pe tabelul `Sales`). Trecerea la logica procedurală prin **Stored Procedures** pe exemplul transferurilor bancare în tabelul `Accounts`, urmată de dezvoltarea și testarea **Funcțiilor Definite de Utilizator** (`Scalar Functions`). Sesiunea se încheie cu mini-quizul de certificare Certiport ITS.
 - **Mediu de Lucru Practic**: [OneCompiler - SQL Server (T-SQL)](https://onecompiler.com/sqlserver)
 - **Aliniere Certiport ITS Databases**:
   - Obiectiv 1.3: Înțelegerea conceptului de **View** (vederi virtuale, ascunderea complexității, securitatea la nivel de coloană și rând, persistența definiției vs datelor).
@@ -448,19 +448,17 @@ Profesorul introduce al treilea pilon al reutilizării codului: **Funcțiile (UD
 #### 2. Șablonul Sintactic T-SQL pentru o Funcție Scalară
 
 ```sql
-CREATE FUNCTION dbo.fn_NumeFunctie (@parametru TIP)
-RETURNS TIP_RETURNAT
+CREATE FUNCTION dbo.fn_FunctionName (@param TYPE)
+RETURNS RETURN_TYPE
 AS
 BEGIN
-    DECLARE @rezultat TIP_RETURNAT;
-    -- instructiuni de calcul
-    RETURN @rezultat;
+    RETURN <expresie_de_calcul>;
 END;
 ```
 
-#### 3. Cele 3 Sarcini Practice de Implementare & Testare
+#### 3. Sarcini Practice de Implementare & Testare
 
-Profesorul ghidează elevii prin 3 scenarii practice aplicative:
+Profesorul ghidează elevii prin scenarii practice aplicative:
 
 ##### Sarcina 1: Funcție Scalară pentru Calculul Prețului cu TVA inclus (`fn_CalculatePriceWithVAT`)
 Creăm o funcție care primește un preț net și o cotă de TVA (ex: 20%) și returnează prețul final brut:
@@ -474,9 +472,7 @@ CREATE FUNCTION dbo.fn_CalculatePriceWithVAT
 RETURNS DECIMAL(10, 2)
 AS
 BEGIN
-    DECLARE @final_price DECIMAL(10, 2);
-    SET @final_price = @net_price + (@net_price * (@vat_rate / 100.00));
-    RETURN @final_price;
+    RETURN @net_price + (@net_price * (@vat_rate / 100.00));
 END;
 ```
 
@@ -489,68 +485,33 @@ SELECT
 FROM Sales;
 ```
 
-##### Sarcina 2: Funcție Scalară de Clasificare a Soldului Clienților (`fn_GetAccountTier`)
-Creăm o funcție de evaluare care primește un sold și returnează un calificativ (`'VIP'`, `'Standard'`, `'Low Balance'`):
+##### Sarcina 2: Funcție Scalară pentru Totalul cu Discount (`fn_CalculateFinalTotal`)
+Creăm o funcție simplă care calculează suma finală a unei vânzări pornind de la preț, cantitate și discount:
 
 ```sql
-CREATE FUNCTION dbo.fn_GetAccountTier
-(
-    @balance DECIMAL(10, 2)
-)
-RETURNS VARCHAR(20)
-AS
-BEGIN
-    DECLARE @tier VARCHAR(20);
-    
-    IF @balance >= 200.00
-        SET @tier = 'VIP Tier';
-    ELSE IF @balance >= 75.00
-        SET @tier = 'Standard Tier';
-    ELSE
-        SET @tier = 'Low Balance';
-        
-    RETURN @tier;
-END;
-```
-
-Elevii testează funcția integrată în tabelul `Accounts`:
-```sql
-SELECT 
-    owner_name,
-    balance,
-    dbo.fn_GetAccountTier(balance) AS AccountStatus
-FROM Accounts;
-```
-
-##### Sarcina 3: Funcție Scalară pentru Valoarea Reală a Discountului (`fn_CalculateDiscountAmount`)
-Creăm o funcție care calculează valoarea economisită în funcție de cantitate și preț:
-
-```sql
-CREATE FUNCTION dbo.fn_CalculateDiscountAmount
+CREATE FUNCTION dbo.fn_CalculateFinalTotal
 (
     @price DECIMAL(10, 2),
     @quantity INT,
-    @fixed_discount DECIMAL(10, 2)
+    @discount DECIMAL(10, 2)
 )
 RETURNS DECIMAL(10, 2)
 AS
 BEGIN
-    DECLARE @savings DECIMAL(10, 2);
-    SET @savings = @fixed_discount;
-    RETURN @savings;
+    RETURN (@price * @quantity) - @discount;
 END;
 ```
 
-Elevii testează funcția și o combină cu filtrarea în clauza `WHERE`:
+Elevii testează funcția direct în `SELECT` și o combină cu filtrarea în clauza `WHERE`:
 ```sql
 SELECT 
     product,
     price,
     quantity,
     discount,
-    dbo.fn_CalculatePriceWithVAT(price, 20.0) AS TotalWithVAT
+    dbo.fn_CalculateFinalTotal(price, quantity, discount) AS FinalTotal
 FROM Sales
-WHERE dbo.fn_CalculatePriceWithVAT(price, 20.0) > 300.00;
+WHERE dbo.fn_CalculateFinalTotal(price, quantity, discount) > 300.00;
 ```
 
 ---
@@ -566,80 +527,80 @@ Profesorul recapitulează triada obiectelor de reutilizare a codului:
 
 ## 5. Mini-Quiz Certiport ITS (8 Întrebări de Certificare)
 
-#### Întrebarea 1:
+### Întrebarea 1
 Ce reprezintă un `View` în Microsoft SQL Server?
-- [ ] A) Un fișier fizic duplicat pe hard disk care conține o copie de rezervă a tabelului.
-- [x] B) Un tabel virtual a cărui compoziție este definită de o interogare `SELECT` și care nu stochează date fizice proprii.
-- [ ] C) O procedură care modifică automat structura tabelelor la fiecare pornire a serverului.
-- [ ] D) Un index utilizat exclusiv pentru accelerarea căutărilor în coloane de tip text.
-> **Explicație**: Un View este un tabel virtual. El stochează doar instrucțiunea `SELECT` în catalogul bazei de date, extrăgând dinamic datele din tabelele de bază la fiecare interogare.
+- A) Copie fizică backup
+- B) Tabel virtual `SELECT` *(Corect)*
+- C) Procedură de sistem
+- D) Index pe text
+> **Explicație**: Un `View` este un tabel virtual definit printr-o interogare `SELECT`, care nu stochează date fizice proprii.
 
 ---
 
-#### Întrebarea 2:
-Care este principalul avantaj de securitate oferit de utilizarea unui `View` pe un tabel de personal?
-- [ ] A) Blochează complet conexiunile de rețea neautorizate către serverul SQL.
-- [ ] B) Criptează automat discul pe care este instalat sistemul de operare.
-- [x] C) Permite utilizatorilor să vizualizeze doar anumite coloane și rânduri, mascând datele confidențiale precum parolele sau salariile.
-- [ ] D) Împiedică executarea oricărei comenzi de tip `SELECT`.
-> **Explicație**: Prin crearea unei vederi care include doar coloanele neconfidențiale (`staff_id`, `name`), utilizatorii primesc drepturi de acces doar pe acea vedere, fără a putea citi coloanele protejate din tabelul sursă.
+### Întrebarea 2
+Care este principalul avantaj de securitate al unui `View` pe tabelul `Staff`?
+- A) Criptează hard disk-ul
+- B) Blochează rețeaua locală
+- C) Ascunde coloane sensibile *(Corect)*
+- D) Interzice orice `SELECT`
+> **Explicație**: Un `View` expune doar coloanele și rândurile permise unui rol (ex: `staff_id`, `name`), mascând parolele sau salariile.
 
 ---
 
-#### Întrebarea 3:
-Dacă modificați o valoare într-un tabel fizic de bază printr-o instrucțiune `UPDATE`, ce se întâmplă la următoarea interogare a unui `View` asociat?
-- [ ] A) Vederea va continua să afișeze datele vechi până când este ștearsă și recreată cu `CREATE VIEW`.
-- [ ] B) Vederea va genera o eroare de sincronizare a schemelor.
-- [x] C) Vederea va reflecta instantaneu noua valoare, deoarece datele sunt citite în timp real din tabelul sursă.
-- [ ] D) Datele din tabelul sursă vor fi anulate și readuse la starea inițială.
-> **Explicație**: Deoarece un View standard nu stochează date fizice, orice interogare asupra vederii execută instrucțiunea sa `SELECT` pe datele curente din tabelele fizice.
+### Întrebarea 3
+După un `UPDATE` pe tabelul fizic, ce afișează un `View` asociat la următorul `SELECT`?
+- A) Noua valoare live *(Corect)*
+- B) Datele vechi cache
+- C) Eroare de schemă
+- D) Valori `NULL`
+> **Explicație**: Deoarece un `View` standard nu stochează date fizice, interogarea lui citește întotdeauna datele actualizate din tabelul sursă.
 
 ---
 
-#### Întrebarea 4:
-De ce nu este recomandat să stocăm o coloană calculată precum `total_price` direct ca o coloană fizică în tabelul `Sales`?
-- [ ] A) Motoarele SQL Server nu permit înmulțirea sau scăderea a două numere.
-- [x] B) Încalcă regulile de normalizare (dependențele tranzitive) și creează riscul desincronizării dacă valorile de bază sunt modificate.
-- [ ] C) Ocupă obligatoriu peste 1 GB de memorie RAM pe fiecare rând.
-- [ ] D) Previne utilizarea cheilor primare în tabel.
-> **Explicație**: O coloană a cărei valoare poate fi derivată matematic din alte coloane necheie (`price * quantity - discount`) creează dependențe tranzitive și redundanță. Cel mai eficient mod de a o expune este printr-un View.
+### Întrebarea 4
+De ce evităm stocarea coloanei calculate `total_price` fizic în tabelul `Sales`?
+- A) SQL interzice înmulțirea
+- B) Blochează cheia primară
+- C) Dezactivează constrângerea `CHECK`
+- D) Creează redundanță tranzitivă *(Corect)*
+> **Explicație**: O coloană calculată din alte coloane necheie (`price * quantity - discount`) introduce dependențe tranzitive și risc de desincronizare; se expune ideal printr-un `View`.
 
 ---
 
-#### Întrebarea 5:
-Care dintre următoarele comenzi este utilizată pentru a rula o procedură stocată numită `sp_TransferFunds` în T-SQL?
-- [ ] A) `RUN sp_TransferFunds;`
-- [ ] B) `SELECT * FROM sp_TransferFunds;`
-- [x] C) `EXEC sp_TransferFunds;`
-- [ ] D) `CALL VIEW sp_TransferFunds;`
-> **Explicație**: În T-SQL, procedurile stocate sunt invocate folosind cuvântul cheie `EXEC` sau `EXECUTE`.
+### Întrebarea 5
+Ce comandă T-SQL execută procedura stocată `sp_TransferFunds`?
+- A) `RUN sp_TransferFunds`
+- B) `CALL sp_TransferFunds`
+- C) `SELECT sp_TransferFunds`
+- D) `EXEC sp_TransferFunds` *(Corect)*
+> **Explicație**: În T-SQL, procedurile stocate se apelează folosind cuvântul cheie `EXEC` (sau `EXECUTE`).
 
 ---
 
-#### Întrebarea 6:
-Care este o diferență cheie între o Procedură Stocată (`Stored Procedure`) și o Funcție Scalară (`Function`) în T-SQL?
-- [ ] A) Procedurile stocate nu pot primi niciodată parametri.
-- [ ] B) Funcțiile pot executa comenzi `UPDATE` pe orice tabel, în timp ce procedurile nu pot.
-- [x] C) Funcțiile returnează o valoare și pot fi apelate direct în clauza `SELECT`, în timp ce procedurile stocate nu pot fi încorporate direct într-un `SELECT`.
-- [ ] D) Nu există nicio diferență; termenii sunt identici în T-SQL.
-> **Explicație**: Funcțiile sunt proiectate pentru calcul și returnare de valori ce pot fi utilizate în expresii SQL (`SELECT`, `WHERE`), pe când procedurile stocate realizează acțiuni complexe și nu pot fi invocate direct în interiorul unei clauze `SELECT`.
+### Întrebarea 6
+Ce poate face o Funcție Scalară (`Function`) spre deosebire de o Procedură Stocată?
+- A) Apel direct `SELECT` *(Corect)*
+- B) Creare tabele noi
+- C) Executare `DROP TABLE`
+- D) Acordare permisiuni `GRANT`
+> **Explicație**: Funcțiile scalare returnează o valoare și pot fi apelate direct în `SELECT` sau `WHERE`, spre deosebire de procedurile stocate.
 
 ---
 
-#### Întrebarea 7:
-Cum se definește un parametru de intrare pentru un identificator numeric în antetul unei proceduri stocate T-SQL?
-- [ ] A) `PARAM id AS INT`
-- [x] B) `@account_id INT`
-- [ ] C) `VAR account_id : INT`
-- [ ] D) `#account_id NUMBER`
-> **Explicație**: În T-SQL, toate variabilele și parametrii încep obligatoriu cu caracterul `@`, urmat de numele parametrului și tipul de date (`@account_id INT`).
+### Întrebarea 7
+Cum se declară un parametru numeric de intrare într-o procedură stocată T-SQL?
+- A) `PARAM account_id INT`
+- B) `@account_id INT` *(Corect)*
+- C) `VAR account_id INT`
+- D) `#account_id INT`
+> **Explicație**: În T-SQL, toți parametrii și variabilele încep obligatoriu cu prefixul `@`, urmat de nume și tipul de date (`@account_id INT`).
 
 ---
 
-#### Întrebarea 8:
-Care instrucțiune DDL este utilizată pentru a crea o vedere nouă în baza de date?
-- [ ] A) `NEW VIEW nume_view`
-- [ ] B) `MAKE VIEW nume_view`
-- [x] C) `CREATE VIEW nume_view AS SELECT ...`
-- [ ] D) `BUILD VIRTUAL TABLE nume_view`
-> **Explicație**: Sintaxa standard DDL pentru definirea unui View în T-SQL este `CREATE VIEW nume_view AS SELECT ...`.
+### Întrebarea 8
+Ce instrucțiune DDL creează o vedere nouă în T-SQL?
+- A) `NEW VIEW`
+- B) `MAKE VIEW`
+- C) `CREATE VIEW` *(Corect)*
+- D) `BUILD VIEW`
+> **Explicație**: Sintaxa standard DDL pentru definirea unei vederi în T-SQL este `CREATE VIEW view_name AS SELECT ...`.

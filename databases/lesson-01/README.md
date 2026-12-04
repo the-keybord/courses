@@ -86,7 +86,7 @@ Profesorul explică la tablă că o bază de date relațională este compusă di
 
 #### Structura unui Tabel:
 - **Tabel (Table / Entity)**: Colecția de date despre un anumit subiect (ex. tabelul `Students`, `Products`, `Orders`).
-- **Rând (Row / Record / Tuple)**: O singură înregistrare completă (ex. datele despre elevul Ion Popescu).
+- **Rând (Row / Record)**: O singură înregistrare completă (ex. datele despre elevul Ion Popescu).
 - **Coloană (Column / Field / Attribute)**: O proprietate specifică a înregistrării (ex. `first_name`, `birth_date`).
 
 Fiecare coloană dintr-un tabel este definită strict prin trei elemente:
@@ -296,22 +296,22 @@ Fiecare elev are la dispoziție 10 minute pentru a modela o mini-bază de date p
 
 ## 5. Mini-Quiz Certiport ITS Databases (Verificare Teoretică)
 
-Profesorul proiectează întrebările pe ecran, iar elevii răspund individual pe caiete sau prin ridicare de mâini:
+Profesorul proiectează întrebările pe ecran (sau rulează testul Kahoot din `quiz.xlsx`), iar elevii răspund individual:
 
 ---
 
 ### Întrebarea 1
-Ce reprezintă un rând (**Row / Record**) într-un tabel relațional?
+Ce reprezintă un rând (Row / Record) într-un tabel relațional?
 - A) Numele unei coloane
-- B) O singură instanță/înregistrare de date complete *(Corect)*
+- B) O înregistrare completă *(Corect)*
 - C) O formulă matematică
-- D) Tipul de date al tabelului
-> **Explicație**: Un rând conține toate datele individuale despre o singură entitate (de exemplu, un singur elev).
+- D) Tipul de date
+> **Explicație**: Un rând (Row / Record) conține toate datele individuale despre o singură entitate (de exemplu, un singur elev).
 
 ---
 
 ### Întrebarea 2
-Care dintre următoarele tipuri de date T-SQL este cel mai potrivit pentru stocarea prețului unui produs (ex. `149.99`)?
+Ce tip de date T-SQL este recomandat pentru prețul unui produs (ex. `149.99`)?
 - A) `BIT`
 - B) `VARCHAR(10)`
 - C) `DECIMAL(10, 2)` *(Corect)*
@@ -321,59 +321,59 @@ Care dintre următoarele tipuri de date T-SQL este cel mai potrivit pentru stoca
 ---
 
 ### Întrebarea 3
-Ce tip de date stochează exclusiv valori binare de tip `1` (True) sau `0` (False)?
-- A) `INT`
-- B) `BIT` *(Corect)*
+Ce tip de date stochează exclusiv valori binare `1` (True) sau `0` (False)?
+- A) `BIT` *(Corect)*
+- B) `INT`
 - C) `TIME`
 - D) `DATE`
-> **Explicație**: Tipul `BIT` ocupă 1 bit și stochează valorile logice 1 sau 0 (adevărat sau fals).
+> **Explicație**: Tipul `BIT` stochează valorile logice `1` (adevărat) sau `0` (fals).
 
 ---
 
 ### Întrebarea 4
-Cum se scriu corect valorile de tip text (`VARCHAR`) și dată (`DATE`) în instrucțiunile T-SQL?
-- A) Între paranteze rotunde `(Ion)`
-- B) Între ghilimele simple `'Ion'` *(Corect)*
-- C) Fără niciun semn `Ion`
-- D) Între paranteze drepte `[Ion]`
-> **Explicație**: În standardul SQL, șirurile de caractere și datele calendaristice sunt delimitate strict prin ghilimele simple `'...'`.
+Cum se delimitează valorile `VARCHAR` și `DATE` în T-SQL?
+- A) Paranteze rotunde `()`
+- B) Paranteze drepte `[]`
+- C) Acolade `{}`
+- D) Ghilimele simple `''` *(Corect)*
+> **Explicație**: În standardul SQL, șirurile de caractere (`VARCHAR`) și datele calendaristice (`DATE`) sunt delimitate strict prin ghilimele simple `'...'`.
 
 ---
 
 ### Întrebarea 5
-Care este rolul principal al unei chei primare (**Primary Key**)?
-- A) Să coloreze tabelul
-- B) Să identifice în mod unic fiecare rând *(Corect)*
-- C) Să șteargă datele vechi
-- D) Să mărească viteza internetului
-> **Explicație**: Primary Key garantează că fiecare rând dintr-un tabel poate fi identificat unic și fără ambiguitate (ca IDNP-ul).
+Care este rolul principal al unei chei primare (Primary Key)?
+- A) Sortează alfabetic coloanele
+- B) Identifică unic rândurile *(Corect)*
+- C) Criptează datele tabelului
+- D) Comprimă spațiul stocat
+> **Explicație**: `Primary Key` garantează că fiecare rând dintr-un tabel poate fi identificat unic și fără ambiguitate (analog cu IDNP-ul).
 
 ---
 
 ### Întrebarea 6
-Ce este o cheie străină (**Foreign Key**)?
-- A) O parolă de administrator
-- B) O coloană care face referință la cheia primară a altui tabel *(Corect)*
-- C) O cheie dintr-o altă țară
-- D) Un tabel fără coloane
-> **Explicație**: O Foreign Key creează relația dintre două tabele, indicând spre Primary Key-ul din tabelul părinte.
+Ce rol are o cheie străină (Foreign Key) într-o bază relațională?
+- A) Generează valori aleatorii
+- B) Blochează accesul utilizatorilor
+- C) Leagă două tabele *(Corect)*
+- D) Șterge rândurile duplicate
+> **Explicație**: O `Foreign Key` creează legătura relațională dintre două tabele, făcând referință la `Primary Key`-ul din tabelul părinte.
 
 ---
 
 ### Întrebarea 7
-Ce problemă apare atunci când stocăm numele dirigintelui de 30 de ori în tabelul cu elevi?
-- A) Baza de date devine mai rapidă
-- B) Redundanță de date și risc de neconcordanță la modificare *(Corect)*
-- C) Codul T-SQL dă eroare de compilare
-- D) Se șterg automat elevii
-> **Explicație**: Repetarea inutilă a datelor (redundanța) consumă spațiu și duce la anomalii de actualizare dacă datele se modifică într-un singur loc.
+Ce problemă apare când repetăm numele dirigintelui pe 30 de rânduri în `Students`?
+- A) Redundanță de date *(Corect)*
+- B) Eroare de sintaxă
+- C) Pierdere de conexiune
+- D) Blocare de tabel
+> **Explicație**: Repetarea inutilă a datelor (redundanța) consumă spațiu și creează riscul de neconcordanțe (anomalii de actualizare) atunci când informația se schimbă.
 
 ---
 
 ### Întrebarea 8
-De ce separăm informațiile despre `Students` și `Classes` în două tabele distincte?
-- A) Pentru a elimina dependențele tranzitive și redundanța *(Corect)*
-- B) Pentru că SQL permite maxim 3 coloane per tabel
-- C) Pentru a ascunde datele elevilor
-- D) Pentru că OneCompiler nu suportă un singur tabel
-> **Explicație**: Separarea entităților independente în tabele relaționate prin chei reprezintă fundamentul normalizării și al arhitecturii relaționale.
+De ce separăm `Students` și `Classes` în două tabele distincte?
+- A) Limită de coloane
+- B) Restricție de compilator
+- C) Ascundere de date
+- D) Eliminare redundanță *(Corect)*
+> **Explicație**: Separarea entităților independente în tabele relaționate prin chei elimină dependențele tranzitive și redundanța, stând la baza arhitecturii relaționale.

@@ -37,6 +37,10 @@ All database lessons must adhere strictly to the following 3-tier hierarchy of d
    - Provide only a high-level, intuitive, and functional understanding of database notions (what the concept does and how to recognize it).
    - **Do NOT over-explain abstract concepts**: Strictly avoid diving into overly deep, academic, or complex theoretical abstractions (e.g., deep relational algebra, heavy mathematical formalisms, or convoluted internal database engine mechanics). Keep conceptual definitions brief, accessible, and directly tied to what students see in their code.
 
+4. **Strict Scope Discipline (No Unrequested Technical Details)**:
+   - **Match the Instructor's Exact Brief & Depth**: Strictly adhere to the topics, narrative flow, and level of technical detail explicitly requested by the instructor.
+   - **Zero Unrequested Technical Bloat**: If the instructor frames a lesson or section with a high-level/narrative vibe and does **not** ask for technical deep-dives, engine internals, or extra syntax, **do NOT invent or inject them**. Only include technical implementation details, extra SQL commands, or internal mechanics when explicitly requested.
+
 ---
 
 ## 3. Tone, Style & Professional Demeanor

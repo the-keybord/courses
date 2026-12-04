@@ -41,7 +41,7 @@
 - [ ] Tabelul comparativ pentru simularea unei săptămâni de backup (Duminică – Miercuri) pentru cele 3 strategii (`Full`, `Differential`, `Transaction Log`).
 - [ ] Șabloanele sintactice T-SQL pentru `BACKUP DATABASE`, `BACKUP DATABASE ... WITH DIFFERENTIAL` și `BACKUP LOG`.
 - [ ] Scriptul demonstrativ DCL în OneCompiler (`CREATE USER ... WITHOUT LOGIN`, `CREATE ROLE`, `ALTER ROLE`, `GRANT`, `DENY`, `REVOKE`, testarea cu `EXECUTE AS USER`).
-- [ ] Scriptul practic pentru Tema 3 în OneCompiler: tabelul `Patients` / `UsersAccounts` cu `MASKED WITH`, `ENCRYPTBYPASSPHRASE`, `DECRYPTBYPASSPHRASE` și `HASHBYTES('SHA2_256', ...)`.
+- [ ] Exemplele conceptuale pentru Tema 3 (`Data Masking`, `Encryption`, `Hashing`) pregătite pentru discuția cu clasa.
 - [ ] Setul de 10 întrebări grilă tip Certiport ITS pregătit pentru evaluarea finală.
 
 ---
@@ -383,7 +383,7 @@ REVERT;
 Profesorul introduce ultima temă a lecției:
 *"Chiar și atunci când gestionăm accesul cu `GRANT` și `DENY`, există situații în care un angajat (cum ar fi un operator din Call Center) are nevoie de acces `SELECT` la tabelul cu clienți pentru a le vedea numele și starea comenzii, dar nu ar trebui să le vadă numărul complet al cardului bancar. Sau, și mai grav: ce se întâmplă dacă un hacker fură direct fișierul bazei de date de pe disc? Pentru a proteja datele în sine, folosim trei tehnici fundamentale: **Masking**, **Encryption** și **Hashing**."*
 
-Profesorul explică pe rând fiecare termen, unde se utilizează și cum se scrie în T-SQL.
+Profesorul explică pe rând fiecare termen, diferențele dintre ele și unde se utilizează în practică.
 
 ---
 
@@ -394,42 +394,34 @@ Profesorul explică pe rând fiecare termen, unde se utilizează și cum se scri
   - În aplicațiile de **Call Center / Relații cu Clienții**: Operatorul vede doar ultimele 4 cifre ale cardului (`XXXX-XXXX-XXXX-5821`) sau un email mascat (`aXXX@XXXX.com`) pentru a confirma identitatea apelantului, fără a putea fura datele cardului.
   - În ecranele spitalelor sau recepțiilor publice.
 - **Important de reținut**: `Data Masking` **NU este criptare**! Datele pe hard disk sunt în continuare în format normal (`Plaintext`); mascarea se aplică doar la afișarea rezultatului unui `SELECT`.
-- **Cele 4 Funcții de Mascare în T-SQL (`MASKED WITH (FUNCTION = '...')`)**:
-  1. `default()` — ascunde complet valoarea (afișează `'xxxx'` pentru text sau `0` pentru numere).
-  2. `email()` — afișează doar prima literă a emailului și extensia finală: `iXXX@XXXX.com`.
-  3. `partial(prefix, "padding", suffix)` — păstrează primele `prefix` caractere și ultimele `suffix` caractere, punând la mijloc textul `"padding"`. Exemplu: `partial(0, "XXXX-XXXX-XXXX-", 4)` afișează doar ultimele 4 cifre ale cardului.
-  4. `random(min, max)` — înlocuiește un număr real (ex: salariul sau vârsta) cu un număr aleatoriu între `min` și `max`.
 
 ---
 
 #### 2. `Encryption` (Criptarea Datelor — Proces Bidirecțional / Reversibil)
 
-- **Ce este**: Procesul matematic de transformare a datelor originale lizibile (**`Plaintext`**) într-un șir de octeți indescifrabil (**`Ciphertext`**) folosind un algoritm și o **cheie secretă (`Key` / `Passphrase`)**.
+- **Ce este**: Procesul de transformare a datelor originale lizibile (**`Plaintext`**) într-o formă indescifrabilă (**`Ciphertext`**) folosind un algoritm și o **cheie secretă (`Key` / `Passphrase`)**.
 - **Caracteristica Definitorie — Este REVERSIBILĂ (`Two-Way`)**:
   - Criptarea are întotdeauna perechea sa inversă: **Decriptarea (`Decryption`)**.
-  - Orice aplicație sau utilizator care cunoaște cheia secretă poate apela funcția de decriptare pentru a obține înapoi valoarea exactă originală!
-  - Dacă un hacker fură baza de date de pe disc, dar nu are cheia de criptare, el vede doar secvențe binare fără sens (`0x020000008A9F...`).
+  - Orice aplicație sau utilizator care cunoaște cheia secretă poate decripta datele pentru a obține înapoi valoarea exactă originală.
+  - Dacă un atacator fură baza de date de pe disc, dar nu are cheia de criptare, datele rămân ilizibile.
 - **Unde se utilizează**:
   - Pentru date confidențiale pe care sistemul **trebuie să le poată recupera și citi în forma lor originală** mai târziu: numere de card bancar salvate pentru plăți recurente, coduri `IDNP`, dosare medicale, contracte secrete sau mesaje private.
-- **Funcții T-SQL în SQL Server**:
-  - Criptare: `ENCRYPTBYPASSPHRASE('CheieSecreta', valoare_text)` (returnează tipul binar `VARBINARY`).
-  - Decriptare: `CONVERT(VARCHAR(100), DECRYPTBYPASSPHRASE('CheieSecreta', coloana_criptata))` (dacă cineva introduce o cheie greșită, funcția returnează `NULL`!).
 
 ---
 
 #### 3. `Hashing` (Dispersia Criptografică — Proces Unidirecțional / Ireversibil)
 
-- **Ce este**: O funcție matematică **strict unidirecțională (`One-Way`)** care transformă orice text de intrare într-o amprentă digitală unică, de lungime fixă (**`Hash Value`**), folosind un algoritm standard (precum `SHA2_256` sau `SHA2_512`).
+- **Ce este**: O funcție matematică **strict unidirecțională (`One-Way`)** care transformă orice text de intrare într-o amprentă digitală unică, de lungime fixă (**`Hash Value`**).
 - **Caracteristica Definitorie — Este IREVERSIBILĂ (`One-Way`)**:
   - **Nu există „de-hashing”!** Nu există nicio cheie și nicio funcție inversă care să transforme un hash înapoi în textul original.
-  - Este un proces **determinist**: același cuvânt (`'Parola123'`) va genera întotdeauna exact același hash, dar modificarea unei singure litere (`'parola123'`) va genera un hash radical diferit.
+  - Același cuvânt va genera întotdeauna exact același hash, iar modificarea unei singure litere va genera un hash complet diferit.
 - **Unde se utilizează**:
   - **Exclusiv pentru stocarea parolelor (`Passwords`)** și verificarea integrității fișierelor!
 - **Întrebarea logică a elevilor**: *"Dacă Hashing-ul este ireversibil și nici măcar baza de date nu știe care era parola originală, cum verifică site-ul dacă am introdus parola corectă la Login?"*
   - **Explicația mecanismului de Login**:
-    1. **La Înregistrare (`Sign Up`)**: Utilizatorul scrie parola `' Iepuras2026'`. Serverul calculează `HASHBYTES('SHA2_256', 'Iepuras2026')` -> obține amprenta `0x9A4F...` și salvează în tabel **doar amprenta `0x9A4F...`** (parola în clar este distrusă imediat din memorie).
-    2. **La Autentificare (`Login`)**: Utilizatorul tastează o parolă. Serverul aplică aceeași funcție `HASHBYTES('SHA2_256', parola_tastata)` și **compară noul hash cu hash-ul din tabel**. Dacă cele două amprente sunt identice, înseamnă că utilizatorul a introdus exact aceeași parolă!
-    3. Chiar dacă hackerii fură tot tabelul `Users`, ei nu găsesc nicio parolă, ci doar amprente ireversibile!
+    1. **La Înregistrare (`Sign Up`)**: Utilizatorul alege o parolă. Serverul îi calculează amprenta digitală (`Hash`) și salvează în tabel **doar acea amprentă** (parola în clar nu se stochează niciodată).
+    2. **La Autentificare (`Login`)**: Utilizatorul tastează parola. Serverul calculează din nou `Hash`-ul textului introdus și **îl compară cu hash-ul salvat în tabel**. Dacă cele două amprente coincid, autentificarea reușește.
+    3. Chiar dacă atacatorii fură tot tabelul `Users`, ei nu găsesc nicio parolă în clar, ci doar amprente ireversibile.
 
 ---
 
@@ -439,90 +431,12 @@ Profesorul explică pe rând fiecare termen, unde se utilizează și cum se scri
 | :--- | :--- | :--- | :--- |
 | **Ce modifică?** | Doar **afișarea pe ecran** la `SELECT` (datele pe disc rămân în clar!). | **Datele stocate pe disc** (transformate în `Ciphertext`). | **Datele stocate pe disc** (transformate într-o amprentă de lungime fixă). |
 | **Este reversibil?** | Da (administratorul vede datele reale oricând). | **DA (`Two-Way` / Bidirecțional)** — se decriptează cu cheia secretă. | **NU (`One-Way` / Ireversibil)** — nu poate fi inversat niciodată! |
-| **Folosește o cheie?** | Nu (folosește reguli de afișare `MASKED WITH`). | **Da** (necesită `Key` / `Passphrase` pentru criptare și decriptare). | **Nu** (folosește un algoritm matematic precum `SHA2_256`). |
-| **Unde se utilizează?** | Ecrane de Call Center, afișare parțială telefon/email/card (`XXXX-1234`). | Date confidențiale ce trebuie recuperate ulterior (CNP/IDNP, carduri, date medicale). | **Stocarea parolelor (`Passwords`)** și verificarea integrității. |
+| **Folosește o cheie?** | Nu (folosește reguli de afișare parțială). | **Da** (necesită `Key` / `Passphrase` pentru criptare și decriptare). | **Nu** (folosește un algoritm matematic unidirecțional). |
+| **Unde se utilizează?** | Ecrane de Call Center, afișare parțială telefon/email/card (`XXXX-1234`). | Date confidențiale ce trebuie recuperate ulterior (`IDNP`, carduri, date medicale). | **Stocarea parolelor (`Passwords`)** și verificarea integrității. |
 
 ---
 
-#### 5. Practică Live în OneCompiler: Demonstrarea `Masking`, `Encryption` și `Hashing` în T-SQL
-
-Elevii scriu și execută următorul script complet în OneCompiler pentru a vedea în acțiune toate cele trei metode de protecție a datelor:
-
-```sql
--- =========================================================================
--- DEMONSTRATIE PRACTICA TEMA 3: MASKING, ENCRYPTION SI HASHING IN T-SQL
--- =========================================================================
-
--- 1. Crearea tabelului ClientSecurity cu toate cele 3 masuri de protectie:
---    - email si card_preview folosesc DYNAMIC DATA MASKING
---    - secret_iban este stocat CRIPTAT (VARBINARY)
---    - password_hash stocheaza doar AMPrenta HASH (VARBINARY)
-CREATE TABLE ClientSecurity (
-    client_id INT PRIMARY KEY,
-    full_name VARCHAR(50) NOT NULL,
-    email VARCHAR(100) MASKED WITH (FUNCTION = 'email()') NOT NULL,
-    card_number VARCHAR(20) MASKED WITH (FUNCTION = 'partial(0, "XXXX-XXXX-XXXX-", 4)') NOT NULL,
-    encrypted_medical_note VARBINARY(256) NOT NULL,
-    password_hash VARBINARY(64) NOT NULL
-);
-
--- 2. Inserarea datelor:
---    - Folosim ENCRYPTBYPASSPHRASE pentru nota medicala (cu cheia 'SpitalCheie2026')
---    - Folosim HASHBYTES('SHA2_256', ...) pentru parola utilizatorului
-INSERT INTO ClientSecurity (
-    client_id, 
-    full_name, 
-    email, 
-    card_number, 
-    encrypted_medical_note, 
-    password_hash
-)
-VALUES (
-    1,
-    'Andrei Ciobanu',
-    'andrei.ciobanu@gmail.com',
-    '4532-1122-3344-9876',
-    ENCRYPTBYPASSPHRASE('SpitalCheie2026', 'Diagnostic: Alergie severa la penicilina'),
-    HASHBYTES('SHA2_256', 'ParolaSuperSecreta99')
-);
-
--- 3. TESTUL 1: Cum vede datele un operator de Call Center (DATA MASKING)
-CREATE USER call_center_agent WITHOUT LOGIN;
-GRANT SELECT ON ClientSecurity TO call_center_agent;
-
-EXECUTE AS USER = 'call_center_agent';
--- Operatorul vede emailul si cardul MASCATE, iar campurile binare sunt ilizibile!
-SELECT client_id, full_name, email, card_number 
-FROM ClientSecurity;
-REVERT;
-
--- 4. TESTUL 2: Cum decripteaza medicul nota medicala (ENCRYPTION / DECRYPTION)
--- Incercare cu o cheie GRESITA (returneaza NULL!):
-SELECT 
-    full_name,
-    CONVERT(VARCHAR(100), DECRYPTBYPASSPHRASE('CheieGresita000', encrypted_medical_note)) AS DecryptedWithWrongKey
-FROM ClientSecurity;
-
--- Decriptare cu cheia CORECTA ('SpitalCheie2026'):
-SELECT 
-    full_name,
-    CONVERT(VARCHAR(100), DECRYPTBYPASSPHRASE('SpitalCheie2026', encrypted_medical_note)) AS DecryptedMedicalNote
-FROM ClientSecurity;
-
--- 5. TESTUL 3: Cum verificam parola la Login fara sa o decriptam (HASHING)
--- Simulam un utilizator care introduce parola corecta 'ParolaSuperSecreta99':
-SELECT 
-    client_id,
-    full_name,
-    'Autentificare Reusita (Hash-urile coincid!)' AS LoginStatus
-FROM ClientSecurity
-WHERE client_id = 1 
-  AND password_hash = HASHBYTES('SHA2_256', 'ParolaSuperSecreta99');
-```
-
----
-
-#### 6. Concluzia Generală a Lecției: Strategia „Defense in Depth” (Securitatea în Profunzime)
+#### 5. Concluzia Generală a Lecției: Strategia „Defense in Depth” (Securitatea în Profunzime)
 
 Profesorul încheie partea teoretică și practică printr-o concluzie integratoare:
 - O bază de date profesională nu se bazează niciodată pe o singură măsură de protecție, ci aplică **trei straturi complementare de apărare**:
@@ -540,101 +454,101 @@ Profesorul lansează sesiunea de verificare (sau jocul Kahoot generat din `quiz.
 
 ## 5. Mini-Quiz Certiport ITS (10 Întrebări de Certificare)
 
-#### Întrebarea 1:
-Care tip de backup copiază doar modificările efectuate în baza de date de la ultimul `Full Backup`?
-- [ ] A) Full Backup
-- [x] B) Differential Backup
-- [ ] C) Transaction Log
-- [ ] D) Snapshot View
-> **Explicație**: Un `Differential Backup` salvează cumulativ toate modificările survenite de la cel mai recent `Full Backup`. La restaurare, sunt necesare doar două fișiere: ultimul `Full Backup` și ultimul `Differential Backup`.
+### Întrebarea 1
+Care tip de backup copiază doar modificările de la ultimul `Full Backup`?
+- A) Full Backup
+- B) Differential Backup *(Corect)*
+- C) Transaction Log
+- D) Snapshot View
+> **Explicație**: Un `Differential Backup` salvează cumulativ toate modificările de la cel mai recent `Full Backup`.
 
 ---
 
-#### Întrebarea 2:
-Care comandă T-SQL creează o copie de rezervă a jurnalului de tranzacții (Incremental)?
-- [ ] A) BACKUP DATABASE
-- [x] B) BACKUP LOG
-- [ ] C) SAVE TRANSACTION
-- [ ] D) COPY LOGFILE
-> **Explicație**: În T-SQL, backup-ul jurnalului de tranzacții se realizează prin instrucțiunea `BACKUP LOG nume_baza TO DISK = '...'`.
+### Întrebarea 2
+Care comandă T-SQL creează o copie de rezervă a jurnalului de tranzacții?
+- A) `BACKUP DATABASE`
+- B) `SAVE TRANSACTION`
+- C) `COPY LOGFILE`
+- D) `BACKUP LOG` *(Corect)*
+> **Explicație**: În T-SQL, backup-ul jurnalului de tranzacții se realizează prin instrucțiunea `BACKUP LOG db_name TO DISK = '...'`.
 
 ---
 
-#### Întrebarea 3:
-Ce opțiune T-SQL se folosește la `RESTORE` pentru fișierele intermediare dintr-un lanț de backup-uri?
-- [ ] A) WITH STOP
-- [ ] B) WITH RESTART
-- [x] C) WITH NORECOVERY
-- [ ] D) WITH DIFFERENTIAL
-> **Explicație**: Opțiunea `WITH NORECOVERY` menține baza de date în starea de restaurare pentru a permite aplicarea următoarelor backup-uri (`Differential` sau `Log`). Doar ultimul backup din secvență folosește `WITH RECOVERY`.
+### Întrebarea 3
+Ce opțiune `RESTORE` se folosește pentru fișierele intermediare dintr-un lanț?
+- A) `WITH STOP`
+- B) `WITH RESTART`
+- C) `WITH NORECOVERY` *(Corect)*
+- D) `WITH DIFFERENTIAL`
+> **Explicație**: Opțiunea `WITH NORECOVERY` menține baza în starea de restaurare pentru a aplica backup-urile următoare; ultimul folosește `WITH RECOVERY`.
 
 ---
 
-#### Întrebarea 4:
-Care obiect de securitate din SQL Server este folosit pentru autentificarea la nivel de server?
-- [x] A) LOGIN
-- [ ] B) USER
-- [ ] C) VIEW
-- [ ] D) SCHEMA
-> **Explicație**: `LOGIN` operează la nivel de instanță de server (`Server Level`) pentru autentificare, în timp ce `USER` operează la nivel de bază de date (`Database Level`) pentru autorizare.
+### Întrebarea 4
+Care obiect de securitate SQL Server autentifică accesul la nivel de server?
+- A) `LOGIN` *(Corect)*
+- B) `USER`
+- C) `VIEW`
+- D) `SCHEMA`
+> **Explicație**: `LOGIN` operează la nivel de server (`Server Level`) pentru autentificare, iar `USER` la nivel de bază de date (`Database Level`) pentru autorizare.
 
 ---
 
-#### Întrebarea 5:
-Care rol predefinit permite citirea (`SELECT`) tuturor tabelelor dintr-o bază de date?
-- [ ] A) db_datawriter
-- [ ] B) db_ddladmin
-- [x] C) db_datareader
-- [ ] D) db_securityadmin
+### Întrebarea 5
+Care rol predefinit permite citirea (`SELECT`) tuturor tabelelor din bază?
+- A) `db_datawriter`
+- B) `db_ddladmin`
+- C) `db_datareader` *(Corect)*
+- D) `db_securityadmin`
 > **Explicație**: Rolul fix `db_datareader` acordă automat permisiunea `SELECT` pe toate tabelele și vederile utilizatorilor din baza de date.
 
 ---
 
-#### Întrebarea 6:
-Utilizatorul Ion este în rolul `Sales` (care are `GRANT SELECT` pe `Orders`), dar primește `DENY SELECT` pe `Orders`. Ce se întâmplă?
-- [ ] A) Poate citi tabelul
-- [x] B) Accesul este blocat
-- [ ] C) Tabelul este șters
-- [ ] D) Rolul este șters
-> **Explicație**: În SQL Server, `DENY` are prioritate absolută față de orice `GRANT`. Chiar dacă utilizatorul face parte dintr-un rol care permite accesul, `DENY` blochează explicit acțiunea.
+### Întrebarea 6
+Un utilizator are `GRANT SELECT` prin rol, dar primește `DENY SELECT`. Ce se întâmplă?
+- A) Citește tabelul
+- B) Acces blocat *(Corect)*
+- C) Tabelul dispare
+- D) Rolul expiră
+> **Explicație**: În SQL Server, `DENY` are prioritate absolută față de orice `GRANT`, blocând explicit accesul chiar dacă rolul îl permite.
 
 ---
 
-#### Întrebarea 7:
-Care instrucțiune DCL anulează o permisiune acordată anterior fără a impune o interdicție explicită?
-- [ ] A) GRANT
-- [ ] B) DENY
-- [x] C) REVOKE
-- [ ] D) REMOVE
+### Întrebarea 7
+Care instrucțiune DCL anulează o permisiune fără a impune o interdicție explicită?
+- A) `GRANT`
+- B) `DENY`
+- C) `REMOVE`
+- D) `REVOKE` *(Corect)*
 > **Explicație**: Instrucțiunea `REVOKE` elimină o regulă `GRANT` sau `DENY` acordată anterior, readucând utilizatorul la starea neutră.
 
 ---
 
-#### Întrebarea 8:
-Care tehnică ascunde parțial datele la afișarea cu `SELECT` (ex: `XXXX-1234`), fără a le modifica pe disc?
-- [ ] A) Hashing
-- [ ] B) Encryption
-- [x] C) Data Masking
-- [ ] D) Compression
-> **Explicație**: `Dynamic Data Masking` (`MASKED WITH`) ofuschează datele doar în rezultatul interogării pentru utilizatorii neprivilegiați, lăsând datele fizice de pe disc neschimbate.
+### Întrebarea 8
+Ce tehnică ascunde parțial datele la `SELECT` (ex: `XXXX-1234`) fără a modifica discul?
+- A) Data Masking *(Corect)*
+- B) Hashing
+- C) Encryption
+- D) Compression
+> **Explicație**: `Dynamic Data Masking` ascunde parțial valorile doar în rezultatul interogării `SELECT`, lăsând datele fizice neschimbate.
 
 ---
 
-#### Întrebarea 9:
-Care metodă de protecție este strict unidirecțională (ireversibilă) și se folosește pentru stocarea parolelor?
-- [ ] A) Encryption
-- [x] B) Hashing
-- [ ] C) Data Masking
-- [ ] D) Backup
-> **Explicație**: `Hashing` (`HASHBYTES`) generează o amprentă digitală de lungime fixă care nu poate fi decriptată sau inversată niciodată, fiind standardul obligatoriu pentru stocarea parolelor.
+### Întrebarea 9
+Care metodă de protecție este strict ireversibilă și recomandată pentru parole?
+- A) Encryption
+- B) Hashing *(Corect)*
+- C) Data Masking
+- D) Backup
+> **Explicație**: `Hashing` generează o amprentă unidirecțională care nu poate fi decriptată, fiind standardul pentru stocarea parolelor.
 
 ---
 
-#### Întrebarea 10:
-Care metodă transformă datele în `Ciphertext` folosind o cheie și permite recuperarea valorii originale prin decriptare?
-- [ ] A) Hashing
-- [x] B) Encryption
-- [ ] C) Data Masking
-- [ ] D) Truncation
-> **Explicație**: `Encryption` (criptarea) este un proces bidirecțional (`Two-Way`) care codifică datele cu ajutorul unei chei și permite revenirea la textul original (`Plaintext`) prin decriptare (`Decryption`).
+### Întrebarea 10
+Care metodă transformă datele în `Ciphertext` cu o cheie și permite decriptarea?
+- A) Hashing
+- B) Data Masking
+- C) Encryption *(Corect)*
+- D) Truncation
+> **Explicație**: `Encryption` este un proces bidirecțional care codifică datele cu o cheie și permite recuperarea valorii originale prin decriptare.
 

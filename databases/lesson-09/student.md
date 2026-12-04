@@ -58,7 +58,7 @@ WHERE o.order_id IS NULL;
 -- 2. Ierarhie Angajat -> Manager cu SELF JOIN
 SELECT 
     e.employee_name AS Employee,
-    ISNULL(m.employee_name, 'Top Level') AS Manager
+    m.employee_name AS Manager
 FROM Employees e
 LEFT JOIN Employees m ON e.manager_id = m.employee_id;
 

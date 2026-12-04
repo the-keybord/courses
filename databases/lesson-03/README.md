@@ -228,7 +228,7 @@ WHERE lastname LIKE '_o%';
 
 #### 3. Predicatul de Apartenență: `IN` și `NOT IN`
 
-Predicatul `IN` verifică dacă o valoare se regăsește într-o listă explicită de valori constante (sau într-o subinterogare).
+Predicatul `IN` verifică dacă o valoare se regăsește într-o listă explicită de valori constante.
 
 - Sintaxă: `coloană IN (valoare1, valoare2, ...)`
 - Echivalență logică: `coloană = valoare1 OR coloană = valoare2 OR ...`
@@ -456,90 +456,80 @@ Profesorul proiectează setul de întrebări grilă pentru a valida asimilarea o
 
 ## 5. Mini-Quiz Certiport ITS (Verificare Teoretică)
 
-#### Întrebarea 1:
-Care dintre următoarele instrucțiuni T-SQL va returna corect rândurile dintr-un tabel `Employees` în care coloana `Bonus` nu conține nicio valoare?
-- [ ] A) `SELECT * FROM Employees WHERE Bonus = NULL;`
-- [x] B) `SELECT * FROM Employees WHERE Bonus IS NULL;`
-- [ ] C) `SELECT * FROM Employees WHERE Bonus = 0;`
-- [ ] D) `SELECT * FROM Employees WHERE Bonus EQUALS NULL;`
-> **Explicație**: În SQL standard, `NULL` reprezintă absența unei valori. Compararea directă cu operatorul `=` (`Bonus = NULL`) produce starea logică `UNKNOWN`. Clauza corectă pentru testarea valorilor nule este `IS NULL`.
+### Întrebarea 1
+Ce condiție `WHERE` returnează corect rândurile din `Employees` unde `Bonus` este gol?
+- A) `Bonus = NULL`
+- B) `Bonus IS NULL` *(Corect)*
+- C) `Bonus = 0`
+- D) `Bonus EQUALS NULL`
+> **Explicație**: În SQL, `NULL` reprezintă absența unei valori și nu poate fi comparat cu `=`; verificarea corectă folosește `IS NULL`.
 
 ---
 
-#### Întrebarea 2:
-Care este rezultatul evaluării predicatului `BETWEEN 100 AND 500` pentru valorile `100`, `350` și `500`?
-- [ ] A) Doar `350` este inclus (limitele sunt exclusive).
-- [ ] B) Sunt incluse valorile `100` și `350`, dar `500` este exclus.
-- [x] C) Toate cele trei valori (`100`, `350`, `500`) sunt incluse.
-- [ ] D) Niciuna dintre valori nu este inclusă dacă nu se specifică clauza `INCLUSIVE`.
-> **Explicație**: În T-SQL, predicatul `BETWEEN ... AND ...` definește un interval închis, ceea ce înseamnă că atât valoarea minimă, cât și cea maximă sunt incluse (`>= min AND <= max`).
+### Întrebarea 2
+Ce valori dintre `100`, `350` și `500` sunt incluse de `BETWEEN 100 AND 500`?
+- A) Doar `350`
+- B) `100` și `350`
+- C) `100`, `350`, `500` *(Corect)*
+- D) Nicio valoare
+> **Explicație**: În T-SQL, predicatul `BETWEEN ... AND ...` definește un interval închis (`>= min AND <= max`), incluzând ambele capete.
 
 ---
 
-#### Întrebarea 3:
-Ce rânduri vor fi returnate de interogarea: `SELECT * FROM Products WHERE ProductName LIKE '_a%e';`?
-- [ ] A) Produse ale căror nume încep cu 'a' și se termină cu 'e'.
-- [ ] B) Produse care au litera 'a' pe prima poziție și litera 'e' pe a doua poziție.
-- [x] C) Produse care au exact un caracter înaintea literei 'a', urmate de orice număr de caractere, și se termină cu litera 'e'.
-- [ ] D) Produse care conțin literele 'a' și 'e' în orice ordine.
-> **Explicație**: Metacaracterul `_` specifică exact o singură poziție de caracter, iar `%` specifică zero sau mai multe caractere. Astfel, șablonul caută un cuvânt cu cel puțin 3 caractere, unde a doua literă este 'a' și ultima literă este 'e' (ex: `Cake`, `Table`, `Water`).
+### Întrebarea 3
+Care produs se potrivește șablonului `WHERE ProductName LIKE '_a%e'`?
+- A) `Apple`
+- B) `Table` *(Corect)*
+- C) `Area`
+- D) `Note`
+> **Explicație**: Metacaracterul `_` reprezintă exact un caracter, iar `%` zero sau mai multe caractere. `Table` are un caracter înainte de `a` și se termină cu `e`.
 
 ---
 
-#### Întrebarea 4:
-Fie interogarea T-SQL:
-```sql
-SELECT * FROM Customers 
-WHERE City = 'Bucuresti' OR City = 'Cluj' AND Age > 30;
-```
-Cum este evaluată această clauză în absența parantezelor?
-- [ ] A) `(City = 'Bucuresti' OR City = 'Cluj') AND Age > 30`
-- [x] B) `City = 'Bucuresti' OR (City = 'Cluj' AND Age > 30)`
-- [ ] C) De la stânga la dreapta strict: `((City = 'Bucuresti' OR City = 'Cluj') AND Age > 30)`
-- [ ] D) Interogarea generează o eroare de sintaxă deoarece necesită paranteze obligatorii.
-> **Explicație**: În ierarhia de precedență a operatorilor logici din SQL, `AND` are prioritate mai mare decât `OR`. Prin urmare, motorul relațional leagă mai întâi condiția `City = 'Cluj' AND Age > 30`, iar rezultatul este combinat prin `OR` cu `City = 'Bucuresti'`.
+### Întrebarea 4
+În `WHERE City = 'Chisinau' OR City = 'Balti' AND Age > 30`, ce operator are prioritate?
+- A) `AND` *(Corect)*
+- B) `OR`
+- C) Egalitate stânga-dreapta
+- D) Eroare de sintaxă
+> **Explicație**: În precedența operatorilor logici SQL, `AND` are prioritate mai mare decât `OR`, deci condiția se evaluează ca `City = 'Chisinau' OR (City = 'Balti' AND Age > 30)`.
 
 ---
 
-#### Întrebarea 5:
-Ce va returna următoarea interogare executată pe un tabel de inventar:
-```sql
-SELECT * FROM Items 
-WHERE Category = 'Hardware' AND Category = 'Software';
-```
-- [ ] A) Toate produsele din categoria Hardware și toate produsele din categoria Software.
-- [ ] B) Doar produsele care au ambele categorii salvate ca șir text.
-- [x] C) Niciun rând (set de rezultate vid).
-- [ ] D) O eroare de compilare privind coloana duplicată.
-> **Explicație**: Pentru fiecare rând evaluat, coloana `Category` conține o singură valoare scalară. Deoarece o valoare nu poate fi simultan egală cu două șiruri literale distincte, expresia logică este o contradicție și se evaluează la `FALSE` pentru toate înregistrările.
+### Întrebarea 5
+Ce returnează `SELECT * FROM Items WHERE Category = 'Hardware' AND Category = 'Software'`?
+- A) Toate rândurile
+- B) Eroare de sintaxă
+- C) Rândurile `Hardware`
+- D) Niciun rând *(Corect)*
+> **Explicație**: O coloană scalară nu poate avea simultan două valori diferite pe același rând, deci condiția este o contradicție și returnează un set vid.
 
 ---
 
-#### Întrebarea 6:
-Care dintre următoarele expresii este echivalentă logic cu:
-`WHERE Status IN ('Active', 'Pending', 'Review')`?
-- [ ] A) `WHERE Status = 'Active' AND Status = 'Pending' AND Status = 'Review'`
-- [x] B) `WHERE Status = 'Active' OR Status = 'Pending' OR Status = 'Review'`
-- [ ] C) `WHERE Status LIKE 'Active%' AND Status LIKE 'Pending%'`
-- [ ] D) `WHERE Status BETWEEN 'Active' AND 'Review'`
-> **Explicație**: Operatorul `IN` reprezintă o formă condensată pentru o serie de comparații de egalitate legate prin operatorul disjunctiv `OR`.
+### Întrebarea 6
+Cu ce operator logic este echivalentă clauza `WHERE Status IN ('Active', 'Pending')`?
+- A) `AND`
+- B) `BETWEEN`
+- C) `LIKE`
+- D) `OR` *(Corect)*
+> **Explicație**: Operatorul `IN` este o formă compactă pentru o serie de comparații de egalitate unite prin operatorul disjunctiv `OR`.
 
 ---
 
-#### Întrebarea 7:
-Dacă o coloană `Discount` are valoarea `NULL`, de ce interogarea `SELECT * FROM Orders WHERE Discount = NULL;` nu va returna niciun rând?
-- [ ] A) Deoarece coloana `Discount` trebuie să fie de tip text pentru a folosi `=`.
-- [x] B) Deoarece `NULL` reprezintă un câmp gol și nu poate fi comparat cu `=`, necesitând operatorul `IS NULL`.
-- [ ] C) Deoarece SQL convertește automat `NULL` în zero.
-- [ ] D) Interogarea generează o eroare de compilare.
-> **Explicație**: `NULL` semnifică absența unei valori. Din acest motiv, compararea cu `= NULL` este incorectă în SQL și nu returnează rezultate; verificarea corectă a valorilor lipsă se face exclusiv prin operatorul `IS NULL` (sau `IS NOT NULL`).
+### Întrebarea 7
+Ce caracter wildcard din `LIKE` înlocuiește exact un singur caracter?
+- A) `_` (underscore) *(Corect)*
+- B) `%` (procent)
+- C) `*` (asterisc)
+- D) `?` (semnul întrebării)
+> **Explicație**: În T-SQL, `_` potrivește exact un singur caracter, în timp ce `%` potrivește zero, unul sau mai multe caractere.
 
 ---
 
-#### Întrebarea 8:
-Care este operatorul standard ANSI SQL recomandat pentru verificarea inegalității a două valori?
-- [ ] A) `!=`
-- [ ] B) `!==`
-- [x] C) `<>`
-- [ ] D) `NOT =`
-> **Explicație**: Deși `!=` este suportat de T-SQL, operatorul standard oficial ANSI SQL pentru inegalitate este `<>`. La examenul de certificare Certiport ITS, `<>` este sintaxa de referință.
+### Întrebarea 8
+Care este operatorul standard ANSI SQL pentru verificarea inegalității?
+- A) `!=`
+- B) `!==`
+- C) `<>` *(Corect)*
+- D) `NOT =`
+> **Explicație**: Deși `!=` este acceptat în T-SQL, operatorul standard oficial ANSI SQL și de referință la examenul Certiport ITS este `<>`.

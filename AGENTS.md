@@ -138,7 +138,7 @@ Every lesson plan must be structured cleanly and logically without splitting con
 - **Gemini AI Pro Master Prompt Block**: Begins with a copy-paste ready prompt calibrated specifically for **Gemini AI Pro**, with explicit, strict directives:
   - **Zero Shortening Directive**: Instructs the AI **never to shorten, summarize, merge, or omit** any information, facts, or sentences from the provided text.
   - **Strict Structure**: Organizes information exactly as specified in the prompt slide by slide, preserving the exact numbered sentences and teacher guidance notes.
-  - **Visual Directives**: 16:9 widescreen format, modern cards, high contrast, clean typography, and age-appropriate mature color palette.
+  - **Visual Directives (Mandatory Light Theme)**: 16:9 widescreen format, **strictly Light Theme** (clean white or very soft off-white/light-gray slide background, light modern cards with subtle borders/shadows, dark high-contrast text for maximum readability on classroom projectors and screens, and crisp vibrant accent colors — **never** use dark-mode or dark-navy slide backgrounds), clean typography, and age-appropriate mature design.
 
 ### 14. Critical Review Filter & Anti-Boredom Quality Standard
 - **Mandatory Critical Filter**: Everything created or updated in this repository (curricula, lesson plans, challenges, demos, and presentations) must be rigorously analyzed through a critical, pre-mortem lens to identify what might fail, cause friction, or fall flat in a real classroom setting.
@@ -160,6 +160,12 @@ Every lesson plan must be structured cleanly and logically without splitting con
   - Always write measurements, dimensions, angles, and lesson indexes as **clean, plain literal text**: e.g., `60 x 60 mm`, `10 – 15 mm`, `1.5 – 2 mm`, `15°`, `Lecția N`, `Lecția N - 1`.
 - **Proper Escaping of Literal Dollar Symbols (`\$`)**:
   - When a literal dollar sign is used in text (such as currency values `$50`, variable names, or syntax examples outside code blocks), it must be properly escaped with a backslash (`\$`) or enclosed inside backtick code spans (e.g. `` `$price` ``) to prevent markdown engines from erroneously entering math mode across paragraphs.
+
+---
+
+### 16. Strict Scope Discipline: No Unrequested Technical Details
+- **Match the Instructor's Exact Brief & Depth**: Strictly adhere to the topics, narrative flow, and level of technical detail explicitly requested by the instructor.
+- **Zero Unrequested Technical Bloat**: If the instructor specifies a narrative, conceptual, or high-level vibe without asking for deep technical details, engine internals, extra syntax, or sub-topics, **do NOT invent or inject them**. Add technical depth only when explicitly requested.
 
 ---
 

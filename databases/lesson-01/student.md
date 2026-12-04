@@ -8,7 +8,7 @@
 - **SQL & T-SQL**: SQL este limbajul standard declarativ; T-SQL (Transact-SQL) este dialectul Microsoft SQL Server cerut la examenul **Certiport ITS: Databases**.
 - **Anatomia unui tabel**:
   - **Tabel (Table)** = colecție de date despre o entitate (ex. `Students`).
-  - **Rând (Row / Tuple)** = o singură înregistrare completă.
+  - **Rând (Row / Record)** = o singură înregistrare completă.
   - **Coloană (Column / Field)** = o proprietate specifică (ex. `first_name`).
 - **Primary Key (PK)**: Identificator unic obligatoriu pentru fiecare rând (analogia IDNP). Nu poate avea duplicate și nu poate fi lăsat gol (`NOT NULL`).
 - **Foreign Key (FK)**: Coloană într-un tabel copil ce face referință la cheia primară a unui tabel părinte. Elimină redundanța și anomaliile de modificare.
@@ -24,7 +24,6 @@
 | **Foreign Key (FK)** | Coloană ce leagă tabelul copil de tabelul părinte | `Students.class_id` |
 | **Data Type** | Tipul de valoare permis pe o coloană | `INT`, `VARCHAR(50)` |
 | **Redundancy** | Repetarea inutilă a acelorași date în tabel | Numele dirigintelui scris de 30 de ori |
-| **Tuple** | Denumirea formală / academică pentru un rând | Un rând de date despre un elev |
 
 ---
 

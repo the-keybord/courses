@@ -104,6 +104,12 @@ Fiecare lecție respectă un flux clar în 8 etape:
 - **Proiect Practic**: Colectarea spinnerelor printate din Lecția 09 + Punerea la imprimat a modelelor pe Bambu Lab A1 + Proiectarea completă în Tinkercad a brelocului mecanic tip sandwich cu două roți dințate parametrice, carcasă ergonomică tip capsulă cu ureche de prindere și scalare la 70% în Bambu Studio.
 - **Director Lecție**: [`lesson-10/`](lesson-10/)
 
+### 🔹 [Lecția 11 [3DS2.11]: Fabrica de Jucării – Secretele Arcurilor Printate 3D & Fidget Joystick](lesson-11/README.md)
+- **Cod Lecție**: `3DS2.11`
+- **Descriere pe scurt**: Colectăm și asamblăm brelocurile mecanice cu rotițe dințate din Lecția 10, apoi descoperim cum pot funcționa piesele printate 3D pe post de arcuri reale. Explorăm diferența dintre elasticitate și deformare plastică, comparăm arcurile de compresiune (compression springs) cu arcurile de tracțiune (extension springs) din obiectele zilnice și învățăm secretul mecanismelor elastice dintr-o singură piesă (compliant mechanisms), al orientării straturilor și al fluajului (creep). În atelierul practic modelăm în Tinkercad un **Fidget Joystick** în **2 piese separate**: ansamblul superior format dintr-un arc spiralat plan desenat cu `Sketch` (`Smooth Curve`, grosime 2 mm, înălțime 3 mm), joystick ergonomic cu adâncitură concavă pentru deget și guler conic înclinat, plus o cupă de bază cu prag interior care lasă spațiu liber dedesubt pentru înclinare la 360° și apăsare elastică.
+- **Proiect Practic**: Colectarea și asamblarea brelocurilor *Dual-Gear Sandwich* din Lecția 10 + Proiectarea completă în Tinkercad a Fidget Joystick-ului cu arc spiralat plan (`Sketch` – Smooth Curve 2 mm x 3 mm) și cupă de bază separată, pregătite pentru imprimare în 2 piese pe Bambu Lab A1.
+- **Director Lecție**: [`lesson-11/`](lesson-11/)
+
 ---
 
 ## 🔗 Resurse Generale
