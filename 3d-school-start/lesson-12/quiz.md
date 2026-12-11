@@ -29,22 +29,22 @@ Care este unul dintre cele mai vechi jocuri de masă cunoscute, creat în Egiptu
 ---
 
 ### Întrebarea 3
-În ce regiune antică a fost descoperit celebrul „Joc Regal din Ur”?
-- A) Mesopotamia *(Corect)*
-- B) Scandinavia
-- C) Japonia antică
-- D) Brazilia
-> **Explicație**: Jocul Regal din Ur are aproximativ 4.500 de ani și a fost descoperit în Mesopotamia antică (teritoriul Irakului de astăzi).
+Ce aruncau jucătorii în jocul indian „Pachisi” înainte să fie înlocuite cu un zar?
+- A) Scoici *(Corect)*
+- B) Monede de fier
+- C) Cărți de joc
+- D) Bile de sticlă
+> **Explicație**: În jocul regal indian Pachisi, cele 4 echipe aruncau scoici pentru a decide câți pași avansează spre centru, înainte ca britanicii să le înlocuiască cu un zar cubic în Ludo.
 
 ---
 
 ### Întrebarea 4
-Care dintre următoarele jocuri moderne de familie este unul dintre cele mai vândute din istorie?
+Care dintre următoarele este un joc modern de masă care adună milioane de jucători?
 - A) Senet
 - B) Monopoly *(Corect)*
 - C) Ur antic
-- D) Go clasic
-> **Explicație**: Monopoly, lansat în secolul al XX-lea, a devenit unul dintre cele mai vândute jocuri de masă moderne din lume, cu sute de milioane de cutii în peste 100 de țări.
+- D) Go antic
+> **Explicație**: Alături de Catan și Scrabble, Monopoly este unul dintre cele mai populare jocuri moderne de masă care adună milioane de jucători în jurul mesei.
 
 ---
 

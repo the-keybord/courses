@@ -14,9 +14,10 @@
   4. *De ce trebuie un zar să aibă greutate egală pe fiecare față și cum putem modela 3D un zar în care fiecare față pierde exact aceeași cantitate de material?*
 
 ### 🔗 Resurse & Linkuri Utile
-- **Prezentare Interactivă**: <URL>
-- **Quiz Kahoot**: <URL>
+- **Prezentare Interactivă**: (https://docs.google.com/presentation/d/1y0iFm4HFipdItYsnq8mOjKb3lqZZOJ0YBEqujbvygs8/edit?usp=sharing)
+- **Quiz Kahoot**: (https://create.kahoot.it/details/390e47ca-1485-4166-9e61-4bb375c0a731)
 
+TinkerCad: https://www.tinkercad.com/things/05cFCLzMW60-3ds-212
 ---
 
 ## 2. Pregătirea Lecției (Checklist Profesor)
