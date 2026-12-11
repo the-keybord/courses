@@ -110,6 +110,12 @@ Fiecare lecție respectă un flux clar în 8 etape:
 - **Proiect Practic**: Colectarea și asamblarea brelocurilor *Dual-Gear Sandwich* din Lecția 10 + Proiectarea completă în Tinkercad a Fidget Joystick-ului cu arc spiralat plan (`Sketch` – Smooth Curve 2 mm x 3 mm) și cupă de bază separată, pregătite pentru imprimare în 2 piese pe Bambu Lab A1.
 - **Director Lecție**: [`lesson-11/`](lesson-11/)
 
+### 🔹 [Lecția 12 [3DS2.12]: Fabrica de Jucării – Istoria Jocurilor de Masă, Zarul Echilibrat & Setul de 4 Pioni](lesson-12/README.md)
+- **Cod Lecție**: `3DS2.12`
+- **Descriere pe scurt**: Colectăm și testăm Fidget Joystick-urile din Lecția 11, apoi pornim într-o călătorie prin istoria de peste 5.000 de ani a jocurilor de masă (*board games*): de la Senet (Egiptul Antic) și Jocul Regal din Ur (Mesopotamia) la marile hituri moderne (Șah, Monopoly, Catan). Descoperim când a fost inventat zarul cubic (acum ~4.500 de ani în Valea Indusului și Iran), cum s-a născut setul clasic de 4 pioni colorați și un zar (din jocul indian *Pachisi* transformat în *Ludo* / „Nu te supăra, frate!”) și de ce un zar corect are nevoie de greutate egală pe fiecare față pentru un centru de masă (*center of mass*) exact în mijloc. În atelierul practic învățăm **unealta Magnet (`Cruise`, tasta `C`)** din Tinkercad și proiectăm un **zar echilibrat de 20 x 20 x 20 mm** în care toate cele 6 fețe au exact aceeași arie decupată (`60 mm²` per față) și respectă regula sumei opuse = 7, plus un **set de 4 pioni clasici** (roșu, galben, verde, albastru).
+- **Proiect Practic**: Colectarea și testarea Fidget Joystick-urilor din Lecția 11 + Modelarea în Tinkercad a unui zar cubic echilibrat (volum egal de gaură pe fiecare față) și a 4 pioni colorați clasici folosind unealta Magnet (`Cruise` / `C`).
+- **Director Lecție**: [`lesson-12/`](lesson-12/)
+
 ---
 
 ## 🔗 Resurse Generale

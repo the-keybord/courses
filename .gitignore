@@ -10,6 +10,7 @@ Desktop.ini
 # Node / dependencies (if applicable later)
 node_modules/
 dist/
+dist_presentations/
 build/
 *.log
 

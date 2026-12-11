@@ -1,0 +1,36 @@
+name: Publish Presentations
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "**/lesson-*/index.html"
+      - "scripts/build_presentations_site.py"
+      - ".github/workflows/publish-presentations.yml"
+  workflow_dispatch:
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Courses repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build clean presentations site
+        run: python scripts/build_presentations_site.py --out-dir dist_presentations
+
+      - name: Sync built presentations to public presentations repo
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.PRESENTATIONS_DEPLOY_KEY }}
+          external_repository: the-keybord/presentations
+          publish_branch: main
+          publish_dir: ./dist_presentations
+          keep_files: false
+          commit_message: "chore: sync presentations from courses@${{ github.sha }}"

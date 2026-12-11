@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cheat Sheet Formator — 3D Print EQIP (EQIP3D)</title>
+  <style>
+    :root {
+      --navy: #273779;
+      --orange: #E95D11;
+      --gold: #F7B80E;
+      --green: #036A44;
+      --soft: #EEF1F8;
+      --border: #D6DCEB;
+      --text: #1F2433;
+      --muted: #5A6275;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm 10mm 11mm 10mm;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #E5E9F2;
+      color: var(--text);
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      font-size: 11px;
+      line-height: 1.38;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 12px auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(31, 36, 51, 0.08);
+    }
+
+    .toolbar-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-print {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-print:hover {
+      background: #cf4f0c;
+    }
+
+    .sheet {
+      max-width: 210mm;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 18px 20px 22px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(31, 36, 51, 0.10);
+    }
+
+    /* Header Banner */
+    .header {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-left h1 {
+      margin: 0 0 3px 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .header-left .subtitle {
+      font-size: 11px;
+      color: #D7DFF5;
+      font-weight: 500;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 10.5px;
+      line-height: 1.45;
+      white-space: nowrap;
+    }
+
+    .header-meta .pill {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 10px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    /* Checklist Box */
+    .checklist-card {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 7px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      margin: 0 0 7px 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 14px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .checklist-grid li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      font-size: 10.2px;
+    }
+
+    .chk {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      min-width: 12px;
+      border: 1.5px solid var(--navy);
+      border-radius: 2.5px;
+      margin-top: 1.5px;
+      background: var(--white);
+    }
+
+    /* Master Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 12px;
+      font-size: 10px;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 700;
+      text-align: left;
+      padding: 6px 6px;
+      border: 1px solid var(--navy);
+      font-size: 9.8px;
+    }
+
+    thead th.c, tbody td.c {
+      text-align: center;
+    }
+
+    tbody tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    tbody td {
+      padding: 5px 6px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #F8F9FD;
+    }
+
+    tr.session-row td {
+      background: #DCE3F5 !important;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 10.2px;
+      padding: 5px 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    tr.break-row td {
+      background: #FFF4EC !important;
+      border-top: 1.5px solid var(--orange);
+      border-bottom: 1.5px solid var(--orange);
+    }
+
+    .slide-num {
+      display: inline-block;
+      min-width: 22px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--soft);
+      color: var(--navy);
+      font-weight: 800;
+      text-align: center;
+      font-size: 10px;
+    }
+
+    .time-cell {
+      white-space: nowrap;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .dur-cell {
+      white-space: nowrap;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .slide-title {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .b-idle {
+      background: #EEF1F8;
+      color: #4D5568;
+    }
+
+    .b-active {
+      background: #E2F4EC;
+      color: var(--green);
+      border: 1px solid #B7E2CE;
+    }
+
+    .b-print {
+      background: var(--orange);
+      color: var(--white);
+    }
+
+    .b-auto {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* Critical Checkpoints Footer */
+    .critical-box {
+      background: #FFF6F0;
+      border: 1.5px solid var(--orange);
+      border-radius: 7px;
+      padding: 10px 13px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .critical-box .section-title {
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .critical-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .crit-item {
+      background: var(--white);
+      border: 1px solid #F4C8AE;
+      border-radius: 6px;
+      padding: 7px 9px;
+      font-size: 9.8px;
+    }
+
+    .crit-time {
+      font-weight: 800;
+      color: var(--orange);
+      font-size: 10.5px;
+      margin-bottom: 2px;
+    }
+
+    .footer-note {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    @media print {
+      body {
+        background: var(--white);
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        max-width: none;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div class="toolbar-note">
+      <strong>Format optimizat pentru A4</strong> · Deschide dialogul de imprimare (<code>Ctrl + P</code>) și bifează <em>Background graphics</em> pentru culori complete.
+    </div>
+    <button class="btn-print" onclick="window.print()">Tipărește / Salvează PDF</button>
+  </div>
+
+  <div class="sheet">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-left">
+        <h1>Cheat Sheet Formator — 3D Print EQIP</h1>
+        <div class="subtitle">Ghid rapid pe slide-uri, minute și activități · Prezentare_3D_Print_EQIP.pptx (34 diapozitive)</div>
+      </div>
+      <div class="header-meta">
+        <div class="pill">EQIP3D · 09:00 – 17:00</div><br />
+        <strong>11 decembrie 2026 · Chișinău</strong><br />
+        Formator: <strong>Bocancea Andrian</strong> · 7 prof. / 4 imprimante
+      </div>
+    </div>
+
+    <!-- Pre-09:00 Checklist -->
+    <div class="checklist-card">
+      <div class="section-title">Checklist rapid înainte de 09:00</div>
+      <ul class="checklist-grid">
+        <li><span class="chk"></span><span><strong>4 imprimante</strong> testate, <strong>3DBenchy</strong> pregătit (&le; 20–30 min) + 4 role PLA.</span></li>
+        <li><span class="chk"></span><span><strong>extruder Prusa MK3 separat</strong> + cheie nozzle + 3–4 piese 3D reale.</span></li>
+        <li><span class="chk"></span><span><strong>Tinkercad Classroom</strong> (<code>prof1</code>–<code>prof7</code>) + cod clasă; <code>slicer</code> + <code>STL</code> demo.</span></li>
+        <li><span class="chk"></span><span><strong>4 stick-uri USB</strong> (sau Drive) + 5 tab-uri platforme + 1 poză demo Meshy AI.</span></li>
+        <li><span class="chk"></span><span><strong>Slide 32</strong>: codul QR și linkul formularului de evaluare inserate.</span></li>
+        <li><span class="chk"></span><span>Organizare sală: <strong>4 posturi</strong> (3 perechi de 2 + 1 post individual), Wi-Fi verificat.</span></li>
+      </ul>
+    </div>
+
+    <!-- Master Schedule Table -->
+    <table>
+      <thead>
+        <tr>
+          <th class="c" style="width: 38px;">Slide</th>
+          <th style="width: 78px;">Interval</th>
+          <th class="c" style="width: 44px;">Min</th>
+          <th style="width: 145px;">Titlu Slide</th>
+          <th>Ce faci ca formator (acțiuni &amp; puncte cheie)</th>
+          <th style="width: 112px;">Imprimante (4)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- DESCHIDERE -->
+        <tr class="session-row">
+          <td colspan="6">Deschidere &amp; Sesiunea 1 (09:00 – 10:30) — Partea tehnică de la zero &amp; Imprimarea #1</td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">1</span></td>
+          <td class="time-cell">09:00 – 09:10</td>
+          <td class="c dur-cell">10</td>
+          <td class="slide-title">Copertă</td>
+          <td>Primirea celor 7 profesori, prezență, așezare la cele 4 posturi, verificare Wi-Fi. Deschidere scurtă: <em>„nu trebuie să fiți ingineri”</em>.</td>
+          <td><span class="badge b-idle">Pregătite pe mese</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">2</span></td>
+          <td class="time-cell">09:10 – 09:12</td>
+          <td class="c dur-cell">2</td>
+          <td class="slide-title">Agenda zilei</td>
+          <td>Prezinți ritmul zilei și subliniezi că <strong>imprimantele lucrează automat în cele 2 pauze</strong>.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">3</span></td>
+          <td class="time-cell">09:12 – 09:15</td>
+          <td class="c dur-cell">3</td>
+          <td class="slide-title">Obiectivele zilei</td>
+          <td>Runda rapidă de cunoaștere (nume, școală, disciplină, au mai văzut o imprimantă 3D?) + cele 3 rezultate.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">4</span></td>
+          <td class="time-cell">09:15</td>
+          <td class="c dur-cell">—</td>
+          <td class="slide-title">01 · Partea tehnică</td>
+          <td>Tranziție rapidă spre Sesiunea 1.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">5</span></td>
+          <td class="time-cell">09:15 – 09:18</td>
+          <td class="c dur-cell">3</td>
+          <td class="slide-title">Cum funcționează 3D?</td>
+          <td>Treci din mână în mână <strong>3–4 piese reale</strong>. Analogia <em>„pistol de lipit precis”</em>, <code>filament</code>, construcție <strong>strat cu strat</strong>.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">6</span></td>
+          <td class="time-cell">09:18 – 09:21</td>
+          <td class="c dur-cell">3</td>
+          <td class="slide-title">Tipuri de filament</td>
+          <td>Menționezi scurt <strong>PLA</strong> (standard la școală), <strong>PETG</strong> (rezistent) și alte materiale (ABS, ASA, TPU, Nylon — mai greu de lucrat).</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">7</span></td>
+          <td class="time-cell">09:21 – 09:32</td>
+          <td class="c dur-cell">11</td>
+          <td class="slide-title">Anatomia imprimantei</td>
+          <td>Fiecare pereche identifică direct pe imprimanta sa cele 5 piese: platformă, axe, motoare <code>stepper</code>, <code>extruder</code>, <code>nozzle</code>.</td>
+          <td><span class="badge b-idle">Oprite (observare)</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">8</span></td>
+          <td class="time-cell">09:32 – 09:38</td>
+          <td class="c dur-cell">6</td>
+          <td class="slide-title">3 reguli de siguranță</td>
+          <td>Fixezi regulile pentru clasă: fără atingere pe zone calde, fără mâini în mișcare, sală aerisită &amp; oprire rapidă (Stop).</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">9</span></td>
+          <td class="time-cell">09:38 – 09:55</td>
+          <td class="c dur-cell">17</td>
+          <td class="slide-title">Axe &amp; filament PLA</td>
+          <td><strong>5 min</strong>: platformă curată &amp; mișcare axe. <strong>12 min</strong>: tăiere fir + <code>Load Filament</code> (PLA) sincron pe toate 4 imprimantele + <code>Unload</code>.</td>
+          <td><span class="badge b-active">Pornite (încărcare)</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">10</span></td>
+          <td class="time-cell">09:55 – 10:10</td>
+          <td class="c dur-cell">15</td>
+          <td class="slide-title">Schimbare nozzle (MK3)</td>
+          <td>Demo în mână pe <strong>extruder-ul Prusa MK3 separat</strong> (NU demontăm imprimantele din sală). Când se schimbă + sistemele noi.</td>
+          <td><span class="badge b-idle">În așteptare</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">11</span></td>
+          <td class="time-cell">10:10 – 10:30</td>
+          <td class="c dur-cell">20</td>
+          <td class="slide-title">Imprimarea #1: 3DBenchy</td>
+          <td>Selectăm <strong>3DBenchy</strong> și apăsăm <strong>Print cel târziu la 10:15</strong> (~6–8 min calibrare). Verificăm împreună primul strat (3–5 min).</td>
+          <td><span class="badge b-print">PORNIRE 3DBenchy</span></td>
+        </tr>
+        <tr class="break-row">
+          <td class="c"><span class="slide-num">12</span></td>
+          <td class="time-cell">10:30 – 11:00</td>
+          <td class="c dur-cell">30</td>
+          <td class="slide-title">Pauză de cafea</td>
+          <td>Pauză pentru participanți. Arunci o privire rapidă la <strong>10:45</strong> să te asiguri că toate 4 bărcuțele merg curat.</td>
+          <td><span class="badge b-auto">Lucrează singure</span></td>
+        </tr>
+
+        <!-- SESIUNEA 2 -->
+        <tr class="session-row">
+          <td colspan="6">Sesiunea 2 (11:00 – 13:30) — Slicer, Tinkercad &amp; lansarea Imprimării #2</td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">13</span></td>
+          <td class="time-cell">11:00</td>
+          <td class="c dur-cell">—</td>
+          <td class="slide-title">02 · Slicer &amp; Tinkercad</td>
+          <td>Tranziție rapidă spre Sesiunea 2.</td>
+          <td><span class="badge b-active">Finalizate</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">14</span></td>
+          <td class="time-cell">11:00 – 11:15</td>
+          <td class="c dur-cell">15</td>
+          <td class="slide-title">Ce ne arată 3DBenchy?</td>
+          <td>Desprinderea bărcuțelor (îndoire placă flexibilă, fără cuțite). <strong>4 verificări live</strong>: talpa, zone suspendate, straturi/fire, regula rolei.</td>
+          <td><span class="badge b-idle">Eliberate</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">15</span></td>
+          <td class="time-cell">11:15 – 11:35</td>
+          <td class="c dur-cell">20</td>
+          <td class="slide-title">Ce face slicer-ul?</td>
+          <td>Deschidem <strong>PrusaSlicer</strong> / <strong>Bambu Studio</strong> + <code>STL</code> demo. 4 pași sincron: <code>import</code>, orientare, scalare (mm), Slice &rarr; Preview.</td>
+          <td><span class="badge b-idle">În așteptare</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">16</span></td>
+          <td class="time-cell">11:35 – 12:00</td>
+          <td class="c dur-cell">25</td>
+          <td class="slide-title">Primii pași în Tinkercad</td>
+          <td>Logare în 1 min prin <strong>Tinkercad Classroom</strong> (<code>prof1</code>–<code>prof7</code>). <strong>15 min</strong> mouse (rotire, zoom/mutare, 2 forme).</td>
+          <td><span class="badge b-idle">În așteptare</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">17</span></td>
+          <td class="time-cell">12:00 – 13:05</td>
+          <td class="c dur-cell">65</td>
+          <td class="slide-title">Atelier: Plăcuța 70 x 40</td>
+          <td>Demo pe pași (3–5 min/pas) + suport la mese: <strong>1)</strong> Bază 70x40x2 mm; <strong>2)</strong> Text 3.5 mm; <strong>3)</strong> Decorațiune/Hole; <strong>4)</strong> Aliniere &rarr; Group &rarr; <code>export</code> STL.</td>
+          <td><span class="badge b-idle">În așteptare</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">18</span></td>
+          <td class="time-cell">13:05 – 13:30</td>
+          <td class="c dur-cell">25</td>
+          <td class="slide-title">Slicer &amp; Imprimarea #2</td>
+          <td>Reunim cele <strong>2 STL-uri ale perechii</strong> pe un laptop (USB/Drive) pe aceeași platformă (7 plăcuțe). 3 verificări (35–45 min), captură, <strong>pornire + strat 1</strong>.</td>
+          <td><span class="badge b-print">PORNIRE 7 plăcuțe</span></td>
+        </tr>
+        <tr class="break-row">
+          <td class="c"><span class="slide-num">19</span></td>
+          <td class="time-cell">13:30 – 14:30</td>
+          <td class="c dur-cell">60</td>
+          <td class="slide-title">Pauză de prânz</td>
+          <td>Pauză de masă. La <strong>14:20</strong> verifici că toate cele 7 plăcuțe personalizate sunt gata.</td>
+          <td><span class="badge b-auto">Lucrează singure</span></td>
+        </tr>
+
+        <!-- SESIUNEA 3 -->
+        <tr class="session-row">
+          <td colspan="6">Sesiunea 3 (14:30 – 17:00) — Platforme 3D, CAD, 4 direcții la școală, atelier &amp; concluzii</td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">20</span></td>
+          <td class="time-cell">14:30 – 14:40</td>
+          <td class="c dur-cell">10</td>
+          <td class="slide-title">03 · Platforme &amp; școală</td>
+          <td>Fiecare profesor își desprinde propria plăcuță <code>70 x 40 mm</code>. Feedback rapid pe piese (text, decorațiune, soliditate).</td>
+          <td><span class="badge b-active">Finalizate, oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">21</span></td>
+          <td class="time-cell">14:40 – 14:50</td>
+          <td class="c dur-cell">10</td>
+          <td class="slide-title">Printables &amp; MakerWorld</td>
+          <td><strong>Tur live pe proiector</strong> (~5 min/site): <strong>Printables</strong> (Prusa, <em>Makes</em>) și <strong>MakerWorld</strong> (Bambu Lab, profile evaluate, MakerLab).</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">22</span></td>
+          <td class="time-cell">14:50 – 15:00</td>
+          <td class="c dur-cell">10</td>
+          <td class="slide-title">Thingiverse &amp; Cults3D</td>
+          <td><strong>Tur live pe proiector</strong> (~5 min/site): <strong>Thingiverse</strong> (100% gratuit pt discipline) și <strong>Cults3D</strong> (designeri, gratuit + ~$1–$15).</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">23</span></td>
+          <td class="time-cell">15:00 – 15:05</td>
+          <td class="c dur-cell">5</td>
+          <td class="slide-title">Meshy AI (3D cu AI)</td>
+          <td>Demo rapid pe proiector: încarci o fotografie simplă și arăți cât de ușor generează un model 3D (~$16–$20/lună).</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">24</span></td>
+          <td class="time-cell">15:05 – 15:15</td>
+          <td class="c dur-cell">10</td>
+          <td class="slide-title">Harta programelor CAD</td>
+          <td>Prezentare scurtă Gratuit vs. Plătit (Tinkercad, Blender, Fusion, Onshape, Shapr3D). Subliniezi licențele gratuite pentru educație.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">25</span></td>
+          <td class="time-cell">15:15 – 15:19</td>
+          <td class="c dur-cell">4</td>
+          <td class="slide-title">Dir. 1: Laborator</td>
+          <td>Exemple: eprubete, molecule, anatomie, corpuri geometrice, hărți în relief, jetoane primare + sfatul materialelor reutilizabile.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">26</span></td>
+          <td class="time-cell">15:19 – 15:23</td>
+          <td class="c dur-cell">4</td>
+          <td class="slide-title">Dir. 2: Merch &amp; trofee</td>
+          <td>Brelocuri cu logo-ul școlii, trofee, medalii, insigne pentru olimpiade/concursuri și etichete de cabinete la câțiva lei în PLA.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">27</span></td>
+          <td class="time-cell">15:23 – 15:27</td>
+          <td class="c dur-cell">4</td>
+          <td class="slide-title">Dir. 3: Robotică STEM</td>
+          <td>Suporturi senzori/motoare, carcase Arduino/micro:bit, adaptoare custom și prototipare rapidă pentru echipe <strong>FLL</strong> / <strong>FTC</strong>.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">28</span></td>
+          <td class="time-cell">15:27 – 15:31</td>
+          <td class="c dur-cell">4</td>
+          <td class="slide-title">Dir. 4: Cerc 3D</td>
+          <td>Cerc extracurricular gratuit cu <strong>Tinkercad</strong>, lucru pe echipe (4–5 piese/proiect), soluții utile direct pentru școală.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">29</span></td>
+          <td class="time-cell">15:31 – 15:40</td>
+          <td class="c dur-cell">9</td>
+          <td class="slide-title">3 exemple reale</td>
+          <td>Împărtășești cele 3 exemple proprii (plămâni umani, suporturi laptopuri, trofee robotică) ca model înainte de atelier.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">30</span></td>
+          <td class="time-cell">15:40 – 16:45</td>
+          <td class="c dur-cell">65</td>
+          <td class="slide-title">Atelier: „3 Idei”</td>
+          <td><strong>30 min (15:40–16:10)</strong>: 3 idei/profesor + minim 1 model verificat în <code>slicer</code> (timp &amp; cost, 1 kg &approx; 350–450 MDL). <strong>35 min (16:10–16:45)</strong>: Prezentări (~4 min/prof. cu plăcuța).</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">31</span></td>
+          <td class="time-cell">16:45 – 16:55</td>
+          <td class="c dur-cell">10</td>
+          <td class="slide-title">Reflecții &amp; pași următori</td>
+          <td>Runda finală: 1 frază per profesor (direcția aleasă + primul pas concret) + întrebări deschise.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">32</span></td>
+          <td class="time-cell">16:55 – 16:58</td>
+          <td class="c dur-cell">3</td>
+          <td class="slide-title">Evaluarea sesiunii</td>
+          <td>Participanții scanează codul QR de pe ecran pentru formularul anonim de feedback.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">33</span></td>
+          <td class="time-cell">16:58</td>
+          <td class="c dur-cell">—</td>
+          <td class="slide-title">Surse vizuale</td>
+          <td>Afișare scurtă / referință pentru atribuirile foto (CC BY / CC BY-SA) și platforme.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+        <tr>
+          <td class="c"><span class="slide-num">34</span></td>
+          <td class="time-cell">16:58 – 17:00</td>
+          <td class="c dur-cell">2</td>
+          <td class="slide-title">Mulțumim!</td>
+          <td>Mulțumiri, felicitări, date de contact și încheierea oficială la <strong>17:00</strong>.</td>
+          <td><span class="badge b-idle">Oprite</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- 3 Critical Pacing Checkpoints -->
+    <div class="critical-box">
+      <div class="section-title">3 Momente Critice de Ritm (Nu le depăși!)</div>
+      <div class="critical-grid">
+        <div class="crit-item">
+          <div class="crit-time">10:15 · Slide 11</div>
+          Apasă <strong>Print</strong> pe toate 4 imprimantele pentru <strong>3DBenchy</strong> cel târziu la 10:15 (~6–8 min calibrare), ca să termine sigur în pauza de cafea.
+        </div>
+        <div class="crit-item">
+          <div class="crit-time">13:20 · Slide 18</div>
+          Începe reunirea fișierelor <code>STL</code> la 13:05 fix; la 13:20–13:25 toate 4 imprimantele trebuie să fi trecut de primul strat pentru cele 7 plăcuțe.
+        </div>
+        <div class="crit-item">
+          <div class="crit-time">15:15 · Slide 21–24</div>
+          Păstrează turul celor 5 platforme + CAD exclusiv pe proiector (35 min), ca să rămână 1h 30m pentru cele 4 direcții, atelier și prezentări.
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-note">
+      <span>Proiectul „Îmbunătățirea Calității Educației” (EQIP) · MEC / ATIC</span>
+      <span>Curs 3D Print EQIP (EQIP3D) · Bocancea Andrian · 11 decembrie 2026</span>
+    </div>
+  </div>
+
+</body>
+</html>
