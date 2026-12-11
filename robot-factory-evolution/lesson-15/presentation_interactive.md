@@ -7,9 +7,8 @@
 > Creează o prezentare educațională interactivă de înaltă calitate în format 16:9 widescreen, în stil Google Material Design 3 (Light Theme), destinată elevilor de robotică (11–15 ani), calibrată pe baza următorului text structurat.
 > 
 > DIRECTIVE STRICTE DE STRUCTURĂ ȘI CONȚINUT:
-> 1. PĂSTREAZĂ INTEGRAL TEXTUL: Este STRICT INTERZISĂ scurtarea, sintetizarea, omiterea sau reformularea oricărei propoziții din conținutul furnizat. Fiecare slide trebuie să conțină exact cele 4 propoziții numerotate specificate mai jos.
-> 2. DESIGN MATERIAL 3 (LIGHT THEME OBLIGATORIE): Fundal alb-gri deschis curat (#F7F9FC), carduri albe elevate (#FFFFFF) fără chenare grele, imagini și scheme tehnice borderless, contrast puternic (#1A1C1E) și accente tonale moderne de albastru, verde și violet. Este STRICT INTERZIS fundalul întunecat.
-> 3. FĂRĂ ELEMENTE COPILĂREȘTI: Stil tehnic, matur și curat, de laborator de inginerie și software.
+> 1. PĂSTREAZĂ INTEGRAL TEXTUL: Este STRICT INTERZISĂ scurtarea, sintetizarea, omiterea sau reformularea oricărei propoziții din conținutul furnizat.
+> 2. DESIGN MATERIAL 3 (LIGHT THEME OBLIGATORIE): Fundal alb-gri deschis curat (#F7F9FC), carduri albe elevate (#FFFFFF), contrast puternic (#1A1C1E) și accente tonale moderne. Este STRICT INTERZIS fundalul întunecat.
 > 
 > Conținutul exact al slide-urilor este următorul:
 > ```
@@ -18,70 +17,70 @@
 
 ## Slide 1: Ce Este GitHub și De Ce Îl Folosesc Programatorii Profesioniști?
 
-1. GitHub este cea mai mare platformă cloud din lume unde programatorii și inginerii își salvează codul sursă, schemele și fișierele tehnice în proiecte numite repository-uri.
-2. Principalul său super-power este controlul versiunilor (version control): fiecare modificare este salvată în istoric, astfel încât poți reveni oricând la o versiune funcțională dacă apare un bug.
-3. Companii precum Google, NASA, SpaceX și milioane de dezvoltatori open-source folosesc GitHub ca să colaboreze pe același proiect fără să își trimită fișiere pe stick-uri USB sau pe chat.
-4. Pe GitHub nu se păstrează doar cod C++ sau Python, ci și documentație, modele 3D (fișiere STEP) și resurse complete gata de descărcat oricând.
+1. GitHub este platforma cloud unde inginerii își salvează proiectele în repository-uri.
+2. Controlul versiunilor salvează istoricul, ca să revii oricând la o versiune bună.
+3. Google, NASA și SpaceX îl folosesc în locul stick-urilor USB și al chat-urilor.
+4. Stochează cod, modele 3D STEP, scheme și prezentări gata de descărcat.
 
 > **Ghidul Profesorului**:
-> Întrebați clasa cine a pierdut vreodată un fișier care „ieri mergea, dar azi l-am stricat”. Explicați că GitHub funcționează ca un sistem de „save points” din jocuri video, dar pentru cod și proiecte de inginerie.
+> Improvizați pe ideea de „save points” din jocuri video aplicate la cod și proiecte de robotică.
 
 ---
 
 ## Slide 2: Noul Nostru Hub GitHub (`tak / robot-factory-evolution`)
 
-1. Începând cu lecția de astăzi, toate resursele cursului nostru sunt centralizate în repository-ul oficial GitHub numit „tak”, în directorul robot-factory-evolution.
-2. Acolo vei găsi organizat pe lecții fiecare program Arduino, interfețele web de control, fișierele 3D STEP, materialele de design și prezentările cursului.
-3. În loc să copiem cod fragmentat de pe tablă sau să ne bazăm pe stick-uri USB, vei descărca direct versiunea curată și verificată a fiecărui proiect din GitHub.
-4. Aceasta este exact metoda de lucru din echipele reale de robotică: un singur loc oficial (Single Source of Truth) de unde toată lumea ia cele mai noi fișiere.
+1. Toate resursele noastre sunt acum în repo-ul oficial „tak” / robot-factory-evolution.
+2. Găsești pe lecții codul Arduino, fișierele STEP, design-ul și prezentările.
+3. Descarci direct versiunea curată prin Code → Download ZIP, fără stick-uri USB.
+4. Un singur loc oficial (Single Source of Truth) pentru toată echipa.
 
 > **Ghidul Profesorului**:
-> Proiectați pe ecran pagina `github.com/the-keybord/tak` -> `robot-factory-evolution` și arătați clar unde se află butonul verde `Code -> Download ZIP` pentru descărcarea rapidă a proiectelor.
+> Arătați live `github.com/the-keybord/tak` -> `robot-factory-evolution` și butonul verde `Code -> Download ZIP`.
 
 ---
 
 ## Slide 3: Sistemul FPV – Cum Combinăm BLE și Wi-Fi pe Robot?
 
-1. FPV (First-Person View) înseamnă să pilotezi robotul privind live prin camera lui video, ca și cum ai sta direct în cabina de comandă.
-2. Pentru că Bluetooth Low Energy (BLE) este ultra-rapid la comenzi WASD dar prea lent pentru video, iar Wi-Fi are lățime de bandă mare pentru video live, combinăm ambele protocoale radio în paralel.
-3. Robotul RF 2.0 folosește două plăci independente: placa ESP32 principală primește comenzile WASD prin BLE, iar modulul ESP32-CAM creează propriul hotspot Wi-Fi (SoftAP) și transmite fluxul video live.
-4. Laptopul tău se conectează simultan la ambele dispozitive — prin Wi-Fi la camera ESP32-CAM și prin Bluetooth la robot — reunind imaginea video și tastele WASD într-un singur cockpit offline.
+1. FPV (First-Person View) înseamnă să conduci robotul privind live prin camera lui.
+2. BLE este ultra-rapid pentru tastele WASD, dar prea lent pentru video.
+3. ESP32-CAM creează propriul Wi-Fi (SoftAP) și transmite video + cockpitul web.
+4. Telefonul sau laptopul leagă simultan Wi-Fi (video) + Bluetooth (control).
 
 > **Ghidul Profesorului**:
-> Subliniați ideea cheie: cele două plăci ESP32 nu comunică între ele, ci doar stau pe același șasiu; laptopul (care are atât placă Wi-Fi, cât și modul Bluetooth) este puntea care se conectează simultan la amândouă!
+> Subliniați că cele 2 plăci nu comunică între ele — telefonul/laptopul le reunește în `http://192.168.4.1`.
 
 ---
 
-## Slide 4: Modulul ESP32-CAM – Origine, Placa USB Separată & Montajul pe Robot
+## Slide 4: Modulul ESP32-CAM – Placa USB Separată & Montajul pe Robot
 
-1. Modulul ESP32-CAM a fost creat în 2019 de compania AI-Thinker pe baza cipului Espressif ESP32, combinând procesor dual-core, Wi-Fi, slot microSD și cameră OV2640 de 2 MP într-o placă minusculă și accesibilă.
-2. Portul USB nu este integrat direct pe cameră, ci pe o placă detașabilă numită ESP32-CAM-MB, astfel încât modulul camerei să rămână ultra-compact, ușor și cu consum minim de energie în roboți și dispozitive IoT.
-3. Folosim placa USB doar la programare în Arduino IDE; imediat ce codul este încărcat în memoria Flash, separăm cele două plăci și montăm pe robot doar camera, fără baza USB.
-4. Pe robotul RF 2.0, camera separată are nevoie de doar două fire de alimentare — pinii 5V și GND legați la linia stabilizată de 5V a robotului — fără niciun fir de date către ESP32-ul principal.
+1. ESP32-CAM (AI-Thinker, 2019) pune Wi-Fi, procesor și cameră 2 MP pe o placă minusculă.
+2. Portul USB stă pe placa separată ESP32-CAM-MB ca să rămână camera ușoară și compactă.
+3. După upload în Arduino IDE, separăm baza USB și punem pe robot doar camera.
+4. Camera primește doar 2 fire: 5V și GND de la placa robotului (niciodată 3.3V!).
 
 > **Ghidul Profesorului**:
-> Demonstrați fizic în fața clasei cum se desprinde placa ESP32-CAM de pe baza neagră ESP32-CAM-MB (trăgând drept, fără a îndoi pinii!) și arătați clar pe spatele plăcii inscripțiile pinilor `5V` și `GND` din colț.
+> Demonstrați fizic separarea plăcii ESP32-CAM de baza neagră USB și arătați pinii `5V` și `GND`.
 
 ---
 
-## Slide 5: De Ce e Viața de Inginer Atât de Complicată? (Setup-ul Nostru „Nebun”)
+## Slide 5: De Ce e Viața de Inginer Atât de Complicată?
 
-1. Te întrebi de ce nu există un singur buton magic care face totul? În ingineria reală fiecare piesă are un compromis: Bluetooth-ul nu poate duce video, iar Chrome blochează Bluetooth-ul pe un IP local până nu îi dai tu permisiunea explicită!
-2. De aceea avem acest „boss-level setup”: separăm camera de baza USB, activăm permisiunea în Chrome și limităm viteza motoarelor ca să nu „fure” curentul camerei și să o reseteze (brownout).
-3. Chiar și pe Marte, roverele NASA folosesc computere și sisteme radio separate pentru roți și pentru camere, tocmai ca să nu pice tot robotul dacă un singur sistem are o problemă.
-4. Așa că dacă azi setup-ul pare puțin nebun și plin de pași — felicitări, tocmai ai intrat oficial în lumea inginerilor adevărați care fac sisteme complexe să lucreze împreună!
+1. Nu există „1 buton magic”: Bluetooth nu duce video, iar Chrome cere permisiune.
+2. Limităm viteza motoarelor (145/255) ca să nu dea brownout la cameră.
+3. Chiar și roverele NASA folosesc sisteme separate pentru roți și camere.
+4. Pare complicat? Felicitări — exact așa arată ingineria reală!
 
 > **Ghidul Profesorului**:
-> Râdeți puțin împreună cu clasa despre cât de „over-engineered” pare un robot FPV la început, apoi subliniați mândria momentului în care ambele LED-uri (`CAM` și `BLE`) se fac verzi în același timp!
+> Faceți haz de setup-ul „boss-level” și sărbătoriți momentul când `CAM` și `BLE` devin ambele verzi!
 
 ---
 
-## Slide 6: Checklist-ul de Supraviețuire Înainte de Start (Pre-Flight Check!)
+## Slide 6: Checklist-ul de Supraviețuire Înainte de Start
 
-1. Identitate unică în cod: nu uita să schimbi numele robotului (`BLUETOOTH_NAME`) în programul robotului și numărul Wi-Fi (`ROBOT_ID` → `FPV_XX`) în programul camerei, altfel vei pilota robotul colegului!
-2. Montaj & Polaritate (`+` / `-`): separă baza USB, montează ESP32-CAM pe robot și fixeaz-o drept cu bandă adezivă ca să nu filmeze tavanul — și verifică de 2 ori să NU inversezi firele `+` (5V) și `-` (GND) de la placa principală!
-3. Permisiunea Chrome (o singură dată): pe PC și Android Chrome, folosește cele 2 butoane Copy din banner pentru `chrome://flags/#unsafely-treat-insecure-origin-as-secure` cu `http://192.168.4.1`, apasă Enabled și Relaunch (pe iPhone folosește direct Bluefy).
-4. Testul Direcțiilor: apasă W înainte de cursă! Dacă robotul o ia invers sau strâmb din cauza firelor motoarelor, rezolvă instant din telecomandă cu butoanele `⇄ Swap L/R`, `⇅ Inv L` și `⇅ Inv R`!
+1. Schimbă numele robotului (`BLUETOOTH_NAME`) și numărul Wi-Fi (`ROBOT_ID`) în cod!
+2. Scoate baza USB, lipește camera drept cu bandă adezivă și verifică `+` / `-` (`5V` / `GND`)!
+3. Activează o dată permisiunea în Chrome (`chrome://flags` → `192.168.4.1`; iPhone = Bluefy).
+4. Testează `W A S D + Q / E` și reglează direcția cu `⇄ Swap L/R`, `⇅ Inv L`, `⇅ Inv R`!
 
 > **Ghidul Profesorului**:
-> Parcurgeți cele 4 puncte pe tablă ca un adevărat „Pre-Flight Checklist” de lansare de rachetă: niciun robot nu intră în arena FPV până nu bifează toate cele 4 verificări!
+> Bifați cele 4 puncte împreună cu clasa ca un adevărat Pre-Flight Check înainte de pornirea în arenă.
