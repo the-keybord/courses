@@ -6,7 +6,7 @@
 - **Grupa de Vârstă**: 10–12 ani (Nivel Start)
 - **Durata Totală**: 120 minute (2 ore didactice)
 - **Modulul**: Modulul 2 – Fabrica de Jucării
-- **Proiectul Practic**: **Setul de Șah 3D – Partea 1 (Pion, Turn & Nebun cu Unealta `Revolve`)** – începem construcția propriului set complet de șah modelând piesele la **scară mărită** pentru precizie maximă în Tinkercad (platformă cilindrică de bază de **`60 mm`** pentru Pion, **`70 mm`** pentru Turn/Nebun/Cal și **`80 mm`** pentru Rege/Regină), urmând ca la final, în Bambu Studio, să scalăm întregul set la **20%–25%** (`12–15 mm`, `14–17.5 mm`, `16–20 mm`). Astăzi învățăm **unealta `Revolve`** (revoluție 360° în jurul axei verticale): elevii dau **`Copy and Tinker`** pe șablonul profesorului (care are deja cilindrii de bază și pozele de referință verticale pentru **Pion** și **Turn**), modelează Pionul și Turnul (cu creneluri decupate în cruce), apoi caută singuri o imagine de referință pentru **Nebun (*Bishop*)** și îl construiesc independent!
+- **Proiectul Practic**: **Setul de Șah 3D – Partea 1 (Pion, Turn & Nebun cu Unealta `Revolve`)** – începem construcția propriului set complet de șah modelând piesele la **scară mărită** pentru precizie maximă în Tinkercad (platformă cilindrică de bază de **`60 mm`** pentru Pion, **`70 mm`** pentru Turn/Nebun/Cal și **`80 mm`** pentru Rege/Regină), urmând ca în lecția următoare să finalizăm restul pieselor, lăcașurile pentru magneți și scalarea la **20%–25%** (`12–15 mm`, `14–17.5 mm`, `16–20 mm`). Astăzi învățăm **unealta `Revolve`** (revoluție 360° în jurul axei verticale): elevii dau **`Copy and Tinker`** pe șablonul profesorului (care are deja cilindrii de bază și pozele de referință verticale pentru **Pion** și **Turn**), modelează Pionul și Turnul (cu creneluri decupate în cruce), apoi caută singuri o imagine de referință pentru **Nebun (*Bishop*)** și îl construiesc independent!
 - **Întrebări Esențiale**:
   1. *Când și unde a apărut șahul și cum a evoluat din jocul antic indian Chaturanga până astăzi?*
   2. *De ce este șahul unul dintre cele mai celebre jocuri din lume (strategie pură fără noroc)?*
@@ -14,10 +14,10 @@
   4. *Din ce materiale erau fabricate piesele de șah de-a lungul timpului și cum ne ajută unealta 3D `Revolve` să modelăm piese perfect simetrice?*
 
 ### 🔗 Resurse & Linkuri Utile
-- **Prezentare Interactivă**: <URL>
-- **Quiz Kahoot**: <URL>
-- **Șablon Tinkercad (`Copy and Tinker` – Pion & Turn)**: <URL>
-
+- **Prezentare Interactivă**: https://docs.google.com/presentation/d/1zUHRV5qDSQXIvvUjhz6gr22TvC9wDyJqWh8SGyxWbDs/edit?usp=sharing
+- **Quiz Kahoot**: https://create.kahoot.it/details/27896699-e251-4bb0-8e2f-cf918b687a75
+- **Șablon Tinkercad (`Copy and Tinker` – Pion & Turn)**: https://tik.tak.md (Cod: **`CHESSP1`**)
+- Model tinkerCAD pentru profesor: https://www.tinkercad.com/things/9E3j0KXvN9q-3ds-213
 ---
 
 ## 2. Pregătirea Lecției (Checklist Profesor)
@@ -117,7 +117,7 @@ Pauză de 10 minute. La revenire, elevii se conectează în Tinkercad Classroom,
   - [ ] Diametrele bazelor sunt corecte: **Pion = `60 mm`**, **Turn = `70 mm`**, **Nebun = `70 mm`**.
   - [ ] Nicio piesă nu are gaură centrală accidentală (profilul `Revolve` a fost închis exact pe axa centrală!).
   - [ ] Pereții crenelurilor Turnului și vârful Nebunului sunt suficient de groși ca să reziste la scalarea de **20%–25%** (`min. 8–10 mm` la scara mare = `2 mm` la printare).
-  - [ ] Toate cele 3 piese stau plat pe `Workplane` (`Z = 0`, tasta `D`) și pozele de referință au fost șterse sau mutate deoparte înainte de export.
+  - [ ] Toate cele 3 piese stau plat pe `Workplane` (`Z = 0`, tasta `D`) și pozele de referință au fost șterse sau mutate deoparte înainte de salvare.
 
 ---
 
@@ -126,9 +126,6 @@ Profesorul rulează cele **12 întrebări teoretice** din `quiz.md` (importate d
 
 ---
 
-### Pasul 8: Salvare, Pregătire Bambu Studio & Fotografie de Grup (01:55 – 02:00)
-- Elevii redenumesc proiectul: `3DS2.13_SahPartea1_NumeElev` (păstrăm proiectul curat deoarece în lecția următoare continuăm cu Calul, Regina și Regele!).
-- **Notă Tehnică pentru Profesor în Bambu Studio**:
-  1. Când exportați și printați piesele, aplicați o **scalare uniformă** pe toate 3 axele (`X, Y, Z`) de **`20%`** (`12 / 14 / 16 mm`) sau **`25%`** (`15 / 17.5 / 20 mm`) — păstrați exact același procent pentru tot setul de șah!
-  2. Activați **`Wall generator: Arachne`** și verificați în **Preview** ca vârful Nebunului și cele 4 creneluri ale Turnului să aibă pereți solizi.
+### Pasul 8: Salvare & Fotografie de Grup (01:55 – 02:00)
+- Elevii redenumesc proiectul: `3DS2.13_SahPartea1_NumeElev` (păstrăm proiectul curat în Tinkercad **fără a-l printa astăzi** — în Lecția 14 continuăm cu restul pieselor, adăugăm lăcașurile pentru magneți și pregătim printarea!).
 - **Încheiere**: Fotografie de grup cu **zarurile echilibrate și cei 4 pioni colorați** din Lecția 12!

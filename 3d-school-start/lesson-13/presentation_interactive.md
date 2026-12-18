@@ -52,7 +52,7 @@
 
 ---
 
-## Slide 4: Din Ce Materiale erau Făcute Piesele de Șah?
+## Slide 4: Din Ce Materiale Erau Făcute Piesele de Șah?
 
 1. Primele piese de șah din istorie erau cioplite manual din lemn, piatră, lut ars sau os.
 2. Celebrele piese medievale „Lewis Chessmen” din secolul XII au fost sculptate din colț de morsă și os de balenă.
@@ -61,3 +61,14 @@
 
 > **Ghidul Profesorului**:
 > Subliniați legătura cu atelierul practic: în 1849 piesele Staunton se făceau la strung prin rotație — exact principiul uneltei 3D `Revolve` pe care o învățăm imediat după pauză!
+
+---
+
+## Slide 5: Cum Începem Proiectul 3D?
+
+1. Deschide browserul și intră pe site-ul **tik.tak.md**.
+2. Introdu codul **CHESSP1** pentru a deschide proiectul nostru din Tinkercad cu modelele pregătite.
+3. Apasă butonul **„Copy and Tinker”** ca să creezi propria ta copie a modelelor și să începi editarea!
+
+> **Ghidul Profesorului**:
+> Lăsați acest slide proiectat pe ecran după pauză până când toți elevii au introdus codul **`CHESSP1`** pe **`tik.tak.md`** și au apăsat **`Copy and Tinker`** în contul lor Tinkercad.
