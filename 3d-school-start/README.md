@@ -116,6 +116,12 @@ Fiecare lecție respectă un flux clar în 8 etape:
 - **Proiect Practic**: Colectarea și testarea Fidget Joystick-urilor din Lecția 11 + Modelarea în Tinkercad a unui zar cubic echilibrat (volum egal de gaură pe fiecare față) și a 4 pioni colorați clasici folosind unealta Magnet (`Cruise` / `C`).
 - **Director Lecție**: [`lesson-12/`](lesson-12/)
 
+### 🔹 [Lecția 13 [3DS2.13]: Fabrica de Jucării – Istoria Șahului, Unealta `Revolve` & Primele 3 Piese de Șah (Pion, Turn, Nebun)](lesson-13/README.md)
+- **Cod Lecție**: `3DS2.13`
+- **Descriere pe scurt**: Colectăm zarurile echilibrate și cei 4 pioni din Lecția 12, apoi începem construcția propriului set de șah 3D! Descoperim când a apărut șahul (India antică, sec. VI d.Hr. – *Chaturanga*, ajuns în Persia – *Shatranj* / „Șah Mat”), de ce este atât de celebru (100% strategie pură fără zaruri), ce reprezintă fiecare piesă din armata antică și din ce materiale erau făcute piesele (*Lewis Chessmen* din colț de morsă, designul *Staunton* din 1849). În atelierul practic învățăm **unealta `Revolve`** pe modele mărite (`60 mm` Pion, `70 mm` Turn/Nebun, `80 mm` Rege/Regină — pregătite pentru scalare la `20%–25%` în Bambu Studio): elevii dau **`Copy and Tinker`** pe șablonul profesorului cu pozele verticale pentru Pion și Turn (cu creneluri decupate în cruce), apoi caută singuri o poză de **Nebun (*Bishop*)** și îl construiesc independent!
+- **Proiect Practic**: Colectarea zarurilor și pionilor din Lecția 12 + Modelarea în Tinkercad cu **`Revolve`** a 3 piese de șah: **Pion** (`60 mm`), **Turn** (`70 mm` + creneluri `Hole` în cruce) și **Nebun** (`70 mm` + crestătură oblică), pregătite pentru scalare la `20%–25%`.
+- **Director Lecție**: [`lesson-13/`](lesson-13/)
+
 ---
 
 ## 🔗 Resurse Generale
