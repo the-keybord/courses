@@ -119,8 +119,14 @@ Fiecare lecție respectă un flux clar în 8 etape:
 ### 🔹 [Lecția 13 [3DS2.13]: Fabrica de Jucării – Istoria Șahului, Unealta `Revolve` & Primele 3 Piese de Șah (Pion, Turn, Nebun)](lesson-13/README.md)
 - **Cod Lecție**: `3DS2.13`
 - **Descriere pe scurt**: Colectăm zarurile echilibrate și cei 4 pioni din Lecția 12, apoi începem construcția propriului set de șah 3D! Descoperim când a apărut șahul (India antică, sec. VI d.Hr. – *Chaturanga*, ajuns în Persia – *Shatranj* / „Șah Mat”), de ce este atât de celebru (100% strategie pură fără zaruri), ce reprezintă fiecare piesă din armata antică și din ce materiale erau făcute piesele (*Lewis Chessmen* din colț de morsă, designul *Staunton* din 1849). În atelierul practic învățăm **unealta `Revolve`** pe modele mărite (`60 mm` Pion, `70 mm` Turn/Nebun, `80 mm` Rege/Regină — pregătite pentru scalare la `20%–25%` în Bambu Studio): elevii dau **`Copy and Tinker`** pe șablonul profesorului cu pozele verticale pentru Pion și Turn (cu creneluri decupate în cruce), apoi caută singuri o poză de **Nebun (*Bishop*)** și îl construiesc independent!
-- **Proiect Practic**: Colectarea zarurilor și pionilor din Lecția 12 + Modelarea în Tinkercad cu **`Revolve`** a 3 piese de șah: **Pion** (`60 mm`), **Turn** (`70 mm` + creneluri `Hole` în cruce) și **Nebun** (`70 mm` + crestătură oblică), pregătite pentru scalare la `20%–25%`.
+- **Proiect Practic**: Colectarea zarurilor și pionilor din Lecția 12 + Modelarea în Tinkercad cu **`Revolve`** a 3 piese de șah: **Pion** (`60 mm`), **Turn** (`70 mm` + creneluri `Hole` în cruce) și **Nebun** (`70 mm` + crestătură oblică), pregătite pentru scalare la `20%`.
 - **Director Lecție**: [`lesson-13/`](lesson-13/)
+
+### 🔹 [Lecția 14 [3DS2.14]: Fabrica de Jucării – Finalizarea Setului de Șah Magnetic (Cal, Regină, Rege & Lăcașuri Magneți) + Marea Recapitulare Kahoot](lesson-14/README.md)
+- **Cod Lecție**: `3DS2.14`
+- **Descriere pe scurt**: Finalizăm setul complet de șah magnetic 3D! Într-o mini-prezentare concisă de 2 slide-uri analizăm ce detalii vizuale definesc silueta **Reginei** (coroană cu colți + bilă) și a **Regelui** (cea mai înaltă piesă + cruce regală) și descoperim cum a apărut șahul magnetic de călătorie. În Tinkercad (pe șablonul `3DS2.14`), elevii modelează **Calul** (`70 mm` bază `Revolve` + cap 2D extrudat), **Regina** (`80 mm` + coroană sculptată cu cilindri radiali `Hole` și sferă), acceptă provocarea independentă a **Regelui** (`loc pentru rege`, `80 mm` + cruce) și adaugă **`GAURA MAgnet`** (`31.5 x 11 mm` -> `6.3 x 2.2 mm` la scalarea de `20%` pentru magneți `6 x 2 mm`) sub toate piesele. Încheiem cu **Marea Recapitulare Kahoot (Mega Mix)** — 28 de întrebări, câte 2 din fiecare lecție `3DS2.0` – `3DS2.13`!
+- **Proiect Practic**: Finalizarea setului de șah magnetic (**Cal**, **Regină**, **Rege** + lăcașuri **`GAURA MAgnet`** pentru magneți `6 x 2 mm` la scară `20%`) + Marea Recapitulare Kahoot (28 întrebări).
+- **Director Lecție**: [`lesson-14/`](lesson-14/)
 
 ---
 

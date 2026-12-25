@@ -6,7 +6,7 @@
 - **Grupa de Vârstă**: 10–12 ani (Nivel Start)
 - **Durata Totală**: 120 minute (2 ore didactice)
 - **Modulul**: Modulul 2 – Fabrica de Jucării
-- **Proiectul Practic**: **Setul de Șah 3D – Partea 1 (Pion, Turn & Nebun cu Unealta `Revolve`)** – începem construcția propriului set complet de șah modelând piesele la **scară mărită** pentru precizie maximă în Tinkercad (platformă cilindrică de bază de **`60 mm`** pentru Pion, **`70 mm`** pentru Turn/Nebun/Cal și **`80 mm`** pentru Rege/Regină), urmând ca în lecția următoare să finalizăm restul pieselor, lăcașurile pentru magneți și scalarea la **20%–25%** (`12–15 mm`, `14–17.5 mm`, `16–20 mm`). Astăzi învățăm **unealta `Revolve`** (revoluție 360° în jurul axei verticale): elevii dau **`Copy and Tinker`** pe șablonul profesorului (care are deja cilindrii de bază și pozele de referință verticale pentru **Pion** și **Turn**), modelează Pionul și Turnul (cu creneluri decupate în cruce), apoi caută singuri o imagine de referință pentru **Nebun (*Bishop*)** și îl construiesc independent!
+- **Proiectul Practic**: **Setul de Șah 3D – Partea 1 (Pion, Turn & Nebun cu Unealta `Revolve`)** – începem construcția propriului set complet de șah modelând piesele la **scară mărită (5×)** pentru precizie maximă în Tinkercad (platformă cilindrică de bază de **`60 mm`** pentru Pion, **`70 mm`** pentru Turn/Nebun/Cal și **`80 mm`** pentru Rege/Regină), urmând ca în lecția următoare să finalizăm restul pieselor, să decupăm lăcașurile pentru magneți **`6 x 2 mm`** (cilindru `Hole` de **`31.5 x 11 mm`** în Tinkercad -> `6.3 x 2.2 mm` la printare; dacă se folosesc magneți mai mici, aceștia se pot lipi ușor în interior) și să scalăm tot setul la **20%** (`12 mm`, `14 mm`, `16 mm`). Astăzi învățăm **unealta `Revolve`** (revoluție 360° în jurul axei verticale): elevii dau **`Copy and Tinker`** pe șablonul profesorului (care are deja cilindrii de bază și pozele de referință verticale pentru **Pion** și **Turn**), modelează Pionul și Turnul (cu creneluri decupate în cruce), apoi caută singuri o imagine de referință pentru **Nebun (*Bishop*)** și îl construiesc independent!
 - **Întrebări Esențiale**:
   1. *Când și unde a apărut șahul și cum a evoluat din jocul antic indian Chaturanga până astăzi?*
   2. *De ce este șahul unul dintre cele mai celebre jocuri din lume (strategie pură fără noroc)?*
@@ -66,7 +66,7 @@
 ### Pasul 2: Pregătirea Printării & Secretul Simetriei de Rotație (00:10 – 00:20)
 - Profesorul pornește printul demonstrativ al unui Pion și al unui Turn (scalate la `25%` în Bambu Studio) pe Bambu Lab A1.
 - Profesorul ridică un Pion fizic de șah și îl rotește între degete: *„Priviți forma lui din față, din lateral și din spate — arată absolut identic din orice unghi! În atelierele de tâmplărie, piesele de șah se fac la strung, rotind o bucată de lemn. În modelarea 3D avem un „strung digital” care se numește **`Revolve`**!”*
-- Explicăm și **regula scării mărite**: lucrăm foarte mare în Tinkercad (**`60 mm`** baza Pionului, **`70 mm`** Turnul/Nebunul/Calul, **`80 mm`** Regele/Regina) ca să putem trasa curbele extrem de precis fără să ne chinuim cu milimetri minusculi; la final, în Bambu Studio, micșorăm tot setul la **20%–25%** (`12–15 mm`, `14–17.5 mm`, `16–20 mm`).
+- Explicăm și **regula scării mărite (5×)**: lucrăm foarte mare în Tinkercad (**`60 mm`** baza Pionului, **`70 mm`** Turnul/Nebunul/Calul, **`80 mm`** Regele/Regina) ca să putem trasa curbele extrem de precis fără să ne chinuim cu milimetri minusculi; la final, în Bambu Studio, micșorăm tot setul la **20%** (`12 mm`, `14 mm`, `16 mm`), pregătit pentru magneți neodim **`6 x 2 mm`** (lăcaș **`31.5 x 11 mm`** în Tinkercad -> `6.3 x 2.2 mm` printat; magneții mai mici se pot lipi direct în interior).
 
 ---
 
@@ -127,5 +127,5 @@ Profesorul rulează cele **12 întrebări teoretice** din `quiz.md` (importate d
 ---
 
 ### Pasul 8: Salvare & Fotografie de Grup (01:55 – 02:00)
-- Elevii redenumesc proiectul: `3DS2.13_SahPartea1_NumeElev` (păstrăm proiectul curat în Tinkercad **fără a-l printa astăzi** — în Lecția 14 continuăm cu restul pieselor, adăugăm lăcașurile pentru magneți și pregătim printarea!).
+- Elevii redenumesc proiectul: `3DS2.13_SahPartea1_NumeElev` (păstrăm proiectul curat în Tinkercad **fără a-l printa astăzi** — în Lecția 14 continuăm cu restul pieselor, adăugăm lăcașurile pentru magneți **`6 x 2 mm`** — cilindru `Hole` de **`31.5 x 11 mm`** în Tinkercad, scalat la **20%** -> `6.3 x 2.2 mm` — și pregătim printarea!).
 - **Încheiere**: Fotografie de grup cu **zarurile echilibrate și cei 4 pioni colorați** din Lecția 12!
